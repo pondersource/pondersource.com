@@ -124,6 +124,7 @@ async function connect(page) {
   if (await page.locator('.rs-choose-rs').isVisible()) await page.locator('.rs-choose-rs').click();
   // Wait for pointer access to the animated form before focusing its input.
   await page.locator('[name=rs-user-address]').click();
+  assert.equal(await page.locator('#lws-discovery-tools').isVisible(), false);
   await page.locator('[name=rs-user-address]').fill('alice@storage.example');
   await page.locator('.rs-connect').click();
   await page.waitForFunction(() => document.querySelector('#storage-status').textContent.includes('connected to remoteStorage'));
@@ -376,6 +377,9 @@ test('LWS discovery displays the storage root and authorization server without c
   });
   await page.goto(base);
   await localReady(page);
+  assert.equal(await page.locator('#lws-discovery-tools').isVisible(), false);
+  await page.locator('.rs-choose-lws').click();
+  await page.getByText('LWS discovery tools', { exact: true }).click();
   await page.getByLabel('Find your LWS storage').fill('https://lws.example/alice/notes');
   await page.getByRole('button', { name: 'Find LWS storage', exact: true }).click();
   await page.waitForFunction(() => document.querySelector('#lws-discovery-result').textContent.includes('https://login.example/'));
@@ -393,6 +397,9 @@ test('LWS discovery reports CORS failures and can retry', async t => {
   await context.route('https://unavailable.example/**', route => route.abort('failed'));
   await page.goto(base);
   await localReady(page);
+  assert.equal(await page.locator('#lws-discovery-tools').isVisible(), false);
+  await page.locator('.rs-choose-lws').click();
+  await page.getByText('LWS discovery tools', { exact: true }).click();
   await page.getByLabel('Find your LWS storage').fill('https://unavailable.example/storage/');
   await page.getByRole('button', { name: 'Find LWS storage', exact: true }).click();
   await page.waitForFunction(() => document.querySelector('#lws-discovery-status').textContent.includes('Could not discover'));

@@ -367,6 +367,12 @@ try {
     guestData,
   });
   widget.attach('launcher-storage-widget');
+  const lwsPanel = document.querySelector('#launcher-storage-widget .rs-box-lws .rs-content');
+  if (lwsPanel) {
+    const tools = $('lws-discovery-tools');
+    lwsPanel.append(tools);
+    tools.hidden = false;
+  }
   const restoreAtomic = setupAtomicLauncher({
     widget,
     connect(library) {
