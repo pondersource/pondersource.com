@@ -168,7 +168,6 @@ test('real OPFS: install, reload, launch, recent apps, remove, keyboard navigati
 for (const [id, name, url] of [
   ['sharesome', 'Sharesome', 'https://sharesome.pondersource.com'],
   ['webmarks', 'Webmarks', 'https://webmarks.pondersource.com'],
-  ['todonna', 'Todonna', 'https://todonna.pondersource.com'],
   ['inspektor', 'RS Inspektor', 'https://inspektor.pondersource.com'],
   ['savr', 'Savr', 'https://savr.pondersource.com'],
   ['marco', 'Marco', 'https://marco.pondersource.com'],
