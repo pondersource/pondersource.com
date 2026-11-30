@@ -1,6 +1,6 @@
 # Solid app rollout
 
-Last checked: 2026-11-18. Source catalog: https://solidproject.org/apps (37 entries). This tracks the listed apps, not every historical Solid project. The chess app [pheyvaer/solid-chess](https://github.com/pheyvaer/solid-chess) is an additional candidate outside this catalog.
+First twenty rows reviewed on 2026-11-30. Source catalog: https://solidproject.org/apps (37 entries in the original inventory). This tracks the listed apps, not every historical Solid project. The chess app [pheyvaer/solid-chess](https://github.com/pheyvaer/solid-chess) is an additional candidate outside this catalog.
 
 ## Completion criteria
 
@@ -10,7 +10,8 @@ For each app:
 3. Add Playwright for real Solid login, a useful create/update/read operation, remote-write verification and recovery in a clean browser context. Check unauthorised access where the data should be private. Mocked login and local-only persistence are insufficient.
 4. Use an existing suitable Solid Data Module or remoteStorage module, preserving fields, RDF term kinds, relations, document boundaries and discovery. Record partial coverage honestly.
 5. Evaluate the pinned rs.js Solid backend. Its presence alone does not translate a native RDF model into remoteStorage JSON. Keep native RDF where the current backend cannot preserve it.
-6. List in the launcher only after the hosted fork and meaningful behaviour have been verified. Link to the upstream project separately as source attribution.
+6. List in the launcher after the hosted fork and meaningful behaviour have been verified. Link to the upstream project for attribution.
+7. Test the Atomic drive build on its own storage and verify the released bundle and its integrity pin in the Atomic catalog.
 
 An app may be postponed for an evidenced blocker: unavailable source, unsuitable licence, abandoned dependencies, a broken auth/data path, no useful Pod behaviour, or being a tool rather than an end-user app. Record what was attempted and the error; “not yet tested” is not “broken”.
 
@@ -18,28 +19,28 @@ New module **names and scopes require Michiel's sign-off**. No new module is aut
 
 ## Inventory
 
-| App | Fork | Deployment / test evidence | Module status |
+| App | Source or Ponder Source fork | Deployment / test evidence | Module status |
 | --- | --- | --- | --- |
-| ODI Solid File Manager | Not yet forked | Not yet tested; not classified broken | Not yet audited |
-| Media Kraken | [fork](https://github.com/pondersource/media-kraken) | [Live HTTPS](https://media-kraken.pondersource.com); [deployment](https://github.com/pondersource/media-kraken/actions/runs/44321857045) at `1bb51c5f28dafd299c368fd263eee641f0284fcb`. Deployed-origin Playwright passed: real login, private movie writes, anonymous denial, fresh-browser watched/watch-later recovery, direct route, assets and service-worker scope. [PR 2](https://github.com/pondersource/media-kraken/pull/2) merged; post-deployment live CI passed, and the public app reopened offline with its root cached | Soukai runtime; movies reader fixes merged [PR 4](https://github.com/pondersource/data-modules/pull/4), test-only interpretation |
-| Penny | Not yet forked | Not yet tested; not classified broken | Not yet audited |
-| Umai | [fork](https://github.com/pondersource/umai) | [Live HTTPS](https://umai.pondersource.com); [deployment](https://github.com/pondersource/umai/actions/runs/44323377822) at `d1a032a37c23d7ce9c0b35234c23d5a8150175e5`. Deployed-origin Playwright passed: real login, private recipe write, anonymous denial, fresh-browser recovery, recipe reload, assets and production client ID/redirect URI. [PR 3](https://github.com/pondersource/umai/pull/3) merged; post-deployment live CI passed | Soukai runtime; shared recipes parser checked in acceptance, not a runtime migration |
-| 0data Hello with Solid | Not yet forked | Not yet tested; not classified broken | Not yet audited |
-| Booklice | Not yet forked | Not yet tested; not classified broken | Not yet audited |
-| Mnera.io | Not yet forked | Not yet tested; not classified broken | Not yet audited |
-| dokieli | Not yet forked | Not yet tested; not classified broken | Not yet audited |
-| Pod Pro | Not yet forked | Not yet tested; not classified broken | Not yet audited |
-| PodOS Browser | [fork](https://github.com/pondersource/PodOS) | Forked 2026-11-26. Standalone build and deployed Solid read/write still to verify. | Native RDF browser |
-| Solid File Manager (Otto AA) | Not yet forked | Not yet tested; not classified broken | Not yet audited |
-| Solidflix | Not yet forked | Not yet tested; not classified broken | Not yet audited |
-| NotePod (ANU) | Not yet forked | Not yet tested; not classified broken | Not yet audited |
-| HealthPod | Not yet forked | Not yet tested; not classified broken | Not yet audited |
-| MovieStar | Not yet forked | Not yet tested; not classified broken | Not yet audited |
-| SolidFocus | [fork](https://github.com/pondersource/solid-focus) | Local widget integration passes actual CSS guest-persistence and native task edit/fresh-browser journeys; deployment and complete guest handoff remain pending | Module-owned Action/Vtodo and legacy schemas, list/workspace operations and history merged in [PR 10](https://github.com/pondersource/data-modules/pull/10). Existing SolidOS writer fixes merged [PR 6](https://github.com/pondersource/data-modules/pull/6) |
-| Portable LibreChat | Not yet forked | Not yet tested; not classified broken | Not yet audited |
-| Proxion | Not yet forked | Not yet tested; not classified broken | Not yet audited |
-| Tired Bike | Not yet forked | Not yet tested; not classified broken | Not yet audited |
-| PodCal | Not yet forked | Not yet tested; not classified broken | Not yet audited |
+| ODI Solid File Manager | [upstream](https://github.com/solid-contrib/solid-file-manager) | MIT or Apache-2.0. The upstream deployment uses Vercel. Static export, callback paths and a private Pod write still need verification. | Use the selected Pod’s file API for arbitrary files. |
+| Media Kraken | [fork](https://github.com/pondersource/media-kraken) | [Pages](https://media-kraken.pondersource.com), Ponder Source catalog and [Atomic catalog](https://github.com/ontola/atomic-plugins/pull/765). The five deployed-origin tests passed after [PR 13](https://github.com/pondersource/media-kraken/pull/13), including the private movie workflow and served Atomic module. [Run](https://github.com/pondersource/media-kraken/actions/runs/46384981785) | Movies and Ponder Source rs.js. The Solid profile preserves RDF in `_rs/resources` compatibility records. |
+| Penny | [upstream](https://gitlab.com/vincenttunru/penny/-/tree/792b7c48) | AGPL-3.0-only. The Pages patch adapts project-path assets and the OIDC callback, and adds a Community Solid Server browser test for a private RDF edit, anonymous denial and fresh-browser recovery. Patch and workflow validation passed. Playwright 1.65.1 discovers the test and supports the narrow network permission needed on a deployed origin. The full offline install, app build, browser run and fork publication remain pending. | Native arbitrary RDF and permitted cross-Pod resources. Share a Solid session only once the fetch bridge preserves those authorizations. |
+| Umai | [fork](https://github.com/pondersource/umai) | [Pages](https://umai.pondersource.com), Ponder Source catalog and [Atomic catalog](https://github.com/ontola/atomic-plugins/pull/765). [PR 13](https://github.com/pondersource/umai/pull/13) uses Node 22 for the build and browser tests, and retains Node 16 for the legacy unit runner. [Deployment and hosted browser tests](https://github.com/pondersource/umai/actions/runs/46386275110) passed on the second attempt after a Dropbox widget timeout | Recipes and Ponder Source rs.js. The Solid profile preserves RDF in `_rs/resources` compatibility records. |
+| 0data Hello with Solid | [upstream](https://github.com/0dataapp/hello) | No explicit licence was found in the source tree. The app is a small `/todos` CRUD demonstration. | The demo is technical reference for the existing tasks domain. |
+| Booklice | [upstream](https://github.com/scenaristeur/booklice) | No explicit source licence was found. Upstream documents a login redirect issue and uses Vue 2. | Compare RDF terms, topic relationships and sharing with the existing bookmarks module after licence clarification. |
+| Mnera.io | [site and docs](https://mnera.io/) | The public docs describe the app, but an application source repository and redistribution licence are still unverified. | A Solid Annotea bookmark file with bookmark/topic relationships. Compare the existing bookmarks convention from public evidence. |
+| dokieli | [upstream](https://github.com/dokieli/dokieli) | Apache-2.0 source and CC BY 4.0 media by default. Pending an owned fork and a hosted publish/reopen test. | Preserve HTML/RDFa, Web Annotation and Linked Data Notifications. Evaluate a document or annotation convention against fixtures before adding a module. |
+| Pod Pro | [site](https://podpro.dev/) | The catalog lists the app by Jasmine Leonard. Source and redistribution terms still need verification. | Native Solid development tool. |
+| PodOS Browser | [fork](https://github.com/pondersource/PodOS) | [PR 1](https://github.com/pondersource/PodOS/pull/1) provides the independent browser build and Solid tests. The [standalone fork workflow](https://github.com/pondersource/PodOS/actions/runs/45821939609) passed. A Pages source and a hosted private RDF edit/recovery check remain pending. | Native arbitrary RDF. |
+| Solid File Manager (Otto AA) | [upstream](https://github.com/Otto-AA/solid-filemanager) | [Upstream removed the MIT licence](https://github.com/Otto-AA/solid-filemanager/commit/9882b64bbeb0d3b341a942e140a5161f4f5bcb1c) because the base React file manager had no licence. Redistribution is on hold. | No storage migration underway. |
+| Solidflix | [upstream](https://github.com/OxfordHCC/solid-media) | No root redistribution licence was found in the application tree. The project includes a separate movie recommendation service. | Compare the movie and watch action RDF before reuse. |
+| NotePod (ANU) | [upstream](https://github.com/anusii/notepod) | GPL-3.0. Flutter web. Verify authentication and recovery of an encrypted note from a fresh context before listing. | Native encrypted Solid notes. Compare with existing documents and notes formats before proposing a scope. |
+| HealthPod | [upstream](https://github.com/anusii/healthpod) | GPL-3.0. Flutter web. Verify encryption, recovery and anonymous denial with synthetic health records. | Keep the upstream encrypted storage representation until its recovery and sharing semantics have been mapped. |
+| MovieStar | [upstream](https://github.com/anusii/moviestar) | GPL-3.0. Flutter web. Verify encrypted movie tracking and fresh-context recovery before listing. | Compare the upstream encrypted record and its rating fields with the existing movie types. |
+| SolidFocus | [fork](https://github.com/pondersource/solid-focus) | [Pages](https://focus.pondersource.com), Ponder Source catalog and [Atomic catalog](https://github.com/ontola/atomic-plugins/pull/766). [PR 7](https://github.com/pondersource/solid-focus/pull/7) adds deployed-origin checks. [PR 8](https://github.com/pondersource/solid-focus/pull/8) grants Chromium local-network access for the disposable Pod fixture on the published origin. [Deployment and all three hosted browser tests](https://github.com/pondersource/solid-focus/actions/runs/46386459138) passed | Tasks and Ponder Source rs.js. Solid writes use native documents and preserve unknown graph terms and history. |
+| Portable LibreChat | [upstream](https://github.com/solid-contrib/LibreChat) | MIT. The Solid fork has an Express service behind the frontend. A static Pages deployment cannot run its chat API or MongoDB. Verify the exact deployed Solid revision before carrying over the chat-history implementation. | Assess Pod chat history separately from model-provider credentials and chat execution. |
+| Proxion | [upstream](https://github.com/cafeTechne/proxion-messenger) | AGPL-3.0. A static PWA frontend can use a configured gateway. A hosted login, two-user message delivery and encrypted history recovery still need to run. | Compare the existing chats module with message identifiers, sender keys and encryption before mapping native history. |
+| Tired Bike | [Solid project entry](https://solidproject.org/apps) | The related Open Hospitality Network project exposes a licensed SolidCouch fork. Confirm the deployed site, matching revision and Pod behavior before publishing. | Assess hospitality profiles, hosting offers and geodata using the deployed implementation. |
+| PodCal | [upstream](https://github.com/zerolimit-es/solid-scheduler) | MIT. The self-hosted scheduling product uses a Node API, SQLite, Redis and an Nginx proxy. Static Pages can serve assets, while login, sessions and bookings require the server. | Use the existing calendar module for event data. Availability, booking links and CalDAV belong to the scheduling service. |
 | SolidOS Databrowser / Mashlib | [fork](https://github.com/pondersource/mashlib) | Fork created 2026-11-18; standalone `dist/browse.html` remains an app candidate; not yet deployed or browser-tested | Pane conventions corrections [PR 1](https://github.com/pondersource/conventions/pull/1); [upstream PR 34](https://github.com/pdsinterop/conventions/pull/34) submitted |
 | Synara AI | Not yet forked | Not yet tested; not classified broken | Not yet audited |
 | Pod Drive | Not yet forked | Not yet tested; not classified broken | Not yet audited |
@@ -66,7 +67,7 @@ Live checks ran against the public HTTPS origins and disposable localhost Pods. 
 
 The launcher entries were published in [PR 23](https://github.com/pondersource/pondersource.com/pull/23), with [CI/deployment](https://github.com/pondersource/pondersource.com/actions/runs/44322728157) passing. A clean browser installed and launched both actual hosted apps from pondersource.com, then recovered both shortcuts after reload.
 
-This does not complete the rollout. SolidFocus and Mashlib now have forks but still need meaningful browser coverage and deployments. The remaining catalog is untested, not classified as broken. Recipes and bookmark-topic PRs remain pending; the recipes parser is private/read-only, and the bookmark API still needs a term-kind-preserving round-trip review before using it for runtime migrations. No npm packages were published. Solid Memo and LWS remain with their separate worker.
+Media Kraken, Umai and SolidFocus have Ponder Source web deployments, green hosted browser checks and Atomic catalog entries. PodOS has a draft deployment PR. The current environment can push branches to existing repositories. Creating new forks and changing Pages configuration require access outside that connector. The [package name and Recipe SHACL PR](https://github.com/pondersource/data-modules/pull/14) and [bookmark topics PR](https://github.com/pondersource/data-modules/pull/1) remain open; no new domain scope is proposed in this update.
 
 ## Initial source findings
 
