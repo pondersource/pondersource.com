@@ -386,7 +386,7 @@ test('LWS discovery displays the storage root and authorization server without c
   assert.deepEqual(await page.locator('#lws-discovery-result a').evaluateAll(links => links.map(link => link.href)), [
     'https://lws.example/alice', 'https://lws.example/alice/data/', 'https://login.example/'
   ]);
-  assert.equal(await page.locator('.rs-box-connected').isVisible(), false);
+  assert.equal(await page.locator('.rs-box-connected').getAttribute('aria-hidden'), 'true');
   assert.equal(calls.length, 3);
   assert.ok(calls.every(call => call.method === 'GET' && call.authorization === undefined));
   assert.match(await page.locator('#storage-status').textContent(), /saved on this device/);
