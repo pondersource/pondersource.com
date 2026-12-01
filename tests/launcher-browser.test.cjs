@@ -423,6 +423,46 @@ test('Google Drive: empty account, install, upload, reload and restore after sig
   assert.ok(fixture.writes > 0);
 });
 
+test('Google Drive: disconnect an expired account while another tab is open', { timeout: 90000 }, async t => {
+  const { context, page } = await open(t);
+  const fixture = await require('./google-drive-fixture.cjs')(context);
+  await page.goto(base);
+  await localReady(page);
+  await install(page, 'litewrite');
+  await page.getByRole('button', { name: 'Google Drive', exact: true }).click();
+  await page.waitForFunction(() => document.querySelector('#storage-status').textContent.includes('connected to Google Drive'));
+  await install(page, 'webmarks');
+  await waitFor(() => [...fixture.files.values()].some(file => file.body?.includes('webmarks')));
+
+  const second = await context.newPage();
+  await second.goto(base);
+  await second.getByRole('link', { name: 'Launch Webmarks', exact: true }).waitFor();
+
+  // An expired or revoked Google authorization still has local session state.
+  const driveApi = 'https://www.googleapis.com/**';
+  const revoked = route => {
+    if (route.request().method() === 'OPTIONS') return route.fallback();
+    return route.fulfill({
+      status: 401,
+      headers: { 'Access-Control-Allow-Origin': '*' },
+      json: { error: { code: 401, message: 'Invalid Credentials' } },
+    });
+  };
+  await context.route(driveApi, revoked);
+  await page.reload();
+  const expired = page.locator('.rs-box-error');
+  await expired.getByText('App authorization expired or revoked.', { exact: false }).waitFor();
+  await expired.getByRole('button', { name: 'Disconnect', exact: true }).click();
+
+  await localReady(page);
+  await page.getByRole('link', { name: 'Launch Litewrite', exact: true }).waitFor();
+  assert.equal(await page.getByRole('link', { name: 'Launch Webmarks', exact: true }).count(), 0);
+  await page.reload();
+  await localReady(page);
+  assert.equal(await page.getByRole('link', { name: 'Launch Litewrite', exact: true }).count(), 1);
+  assert.equal(await page.locator('#rs-login-error').isVisible(), false);
+});
+
 test('mobile wallet selection stays visible after the provider list collapses', async t => {
   const { page } = await open(t, { viewport: { width: 390, height: 844 } });
   await page.goto(base);
