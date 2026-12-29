@@ -1,0 +1,15 @@
+# Made by shapes/build.mjs in https://github.com/pondersource/data-modules. Do not edit.
+@prefix st: <http://www.w3.org/ns/shapetrees#>.
+@prefix skos: <http://www.w3.org/2004/02/skos/core#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+
+<https://pondersource.com/ns/shapes/trees/Tracker.jsonld> a st:ShapeTree;
+    st:expectsType st:Resource;
+    st:shape <https://pondersource.com/ns/shapes/shex/tracker.shex#Tracker>;
+    st:describesInstance <http://purl.org/dc/elements/1.1/title>;
+    st:references <https://pondersource.com/ns/shapes/trees/Tracker.jsonld#TrackerIssues>.
+<https://pondersource.com/ns/shapes/trees/Tracker.jsonld#TrackerIssues> st:hasShapeTree <https://pondersource.com/ns/shapes/trees/TrackerIssues.jsonld>;
+    st:viaPredicate <http://www.w3.org/2005/01/wf/flow#stateStore>.
+<https://pondersource.com/ns/shapes/trees/desc-en.jsonld#Tracker> st:inDescriptionSet <https://pondersource.com/ns/shapes/trees/desc-en.jsonld>;
+    st:describes <https://pondersource.com/ns/shapes/trees/Tracker.jsonld>.
+<https://pondersource.com/ns/shapes/trees/desc-en.jsonld> st:usesLanguage "en"^^xsd:language.

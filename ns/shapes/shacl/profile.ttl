@@ -1,0 +1,22 @@
+# Made by shapes/build.mjs in https://github.com/pondersource/data-modules. Do not edit.
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://pondersource.com/ns/shapes/shacl/profile.ttl#> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:Profile
+  a sh:NodeShape ;
+  sh:name "Profile" ;
+  sh:property [
+    sh:path foaf:name ;
+    sh:name "name" ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1
+  ] ;
+  sh:property [
+    sh:path vcard:fn ;
+    sh:name "formattedName" ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1
+  ] .

@@ -1,0 +1,23 @@
+# Made by shapes/build.mjs in https://github.com/pondersource/data-modules. Do not edit.
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX schema-http: <http://schema.org/>
+PREFIX shape: <https://pondersource.com/ns/shapes/shex/readable/note.shex#>
+
+shape:ReadableNote EXTRA a {
+  a [ schema-http:TextDigitalDocument schema:TextDigitalDocument schema-http:TextDocument schema:TextDocument ] + ;
+  schema-http:text LITERAL * // rdfs:label "content" ;
+  schema:text LITERAL * // rdfs:label "content" ;
+  schema-http:headline LITERAL * // rdfs:label "title" ;
+  schema:headline LITERAL * // rdfs:label "title" ;
+  schema-http:name LITERAL * // rdfs:label "title" ;
+  schema:name LITERAL * // rdfs:label "title" ;
+  schema-http:encodingFormat LITERAL * // rdfs:label "mimeType" ;
+  schema:encodingFormat LITERAL * // rdfs:label "mimeType" ;
+  schema-http:dateCreated LITERAL * // rdfs:label "created" ;
+  schema:dateCreated LITERAL * // rdfs:label "created" ;
+  schema-http:dateModified LITERAL * // rdfs:label "lastEdited" ;
+  schema:dateModified LITERAL * // rdfs:label "lastEdited" ;
+  schema-http:datePublished LITERAL * // rdfs:label "lastEdited" ;
+  schema:datePublished LITERAL * // rdfs:label "lastEdited"
+} AND ({ schema-http:text . + } OR { schema:text . + })

@@ -1,0 +1,73 @@
+# Made by shapes/build.mjs in https://github.com/pondersource/data-modules. Do not edit.
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://pondersource.com/ns/shapes/shacl/readable/card.ttl#> .
+@prefix sm: <https://solid-memo.com/ns/vocab/v1.ttl#> .
+
+shape:ReadableCard
+  a sh:NodeShape ;
+  sh:name "ReadableCard" ;
+  rdfs:seeAlso <https://solid-memo.com/ns/shapes/card/v7.ttl#shape> ;
+  sh:targetClass sm:Card ;
+  sh:class sm:Card ;
+  sh:property [
+    sh:path sm:front ;
+    sh:name "front" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path sm:back ;
+    sh:name "back" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path sm:frontImage ;
+    sh:name "frontImage"
+  ] ;
+  sh:property [
+    sh:path sm:backImage ;
+    sh:name "backImage"
+  ] ;
+  sh:property [
+    sh:path sm:frontNote ;
+    sh:name "frontNote" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path sm:backNote ;
+    sh:name "backNote" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path sm:frontLabel ;
+    sh:name "frontLabel" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path sm:backLabel ;
+    sh:name "backLabel" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path sm:textFormat ;
+    sh:name "textFormat"
+  ] ;
+  sh:property [
+    sh:path owl:deprecated ;
+    sh:name "retired" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path dcterms:created ;
+    sh:name "createdAt" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path sm:formatVersion ;
+    sh:name "formatVersion" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:or ( [ sh:property [ sh:path sm:front ; sh:minCount 1 ] ] [ sh:property [ sh:path sm:frontImage ; sh:minCount 1 ] ] ) ;
+  sh:or ( [ sh:property [ sh:path sm:back ; sh:minCount 1 ] ] [ sh:property [ sh:path sm:backImage ; sh:minCount 1 ] ] ) .

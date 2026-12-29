@@ -1,0 +1,63 @@
+[
+  {
+    "@id": "https://pondersource.com/ns/shapes/trees/ContactGroup.jsonld",
+    "@type": [
+      "http://www.w3.org/ns/shapetrees#ShapeTree"
+    ],
+    "http://www.w3.org/ns/shapetrees#expectsType": [
+      {
+        "@id": "http://www.w3.org/ns/shapetrees#Resource"
+      }
+    ],
+    "http://www.w3.org/ns/shapetrees#shape": [
+      {
+        "@id": "https://pondersource.com/ns/shapes/shex/contact-group.shex#ContactGroup"
+      }
+    ],
+    "http://www.w3.org/ns/shapetrees#describesInstance": [
+      {
+        "@id": "http://www.w3.org/2006/vcard/ns#fn"
+      }
+    ],
+    "http://www.w3.org/ns/shapetrees#references": [
+      {
+        "@id": "https://pondersource.com/ns/shapes/trees/ContactGroup.jsonld#Contact"
+      }
+    ]
+  },
+  {
+    "@id": "https://pondersource.com/ns/shapes/trees/ContactGroup.jsonld#Contact",
+    "http://www.w3.org/ns/shapetrees#hasShapeTree": [
+      {
+        "@id": "https://pondersource.com/ns/shapes/trees/Contact.jsonld"
+      }
+    ],
+    "http://www.w3.org/ns/shapetrees#viaPredicate": [
+      {
+        "@id": "http://www.w3.org/2006/vcard/ns#hasMember"
+      }
+    ]
+  },
+  {
+    "@id": "https://pondersource.com/ns/shapes/trees/desc-en.jsonld#ContactGroup",
+    "http://www.w3.org/ns/shapetrees#inDescriptionSet": [
+      {
+        "@id": "https://pondersource.com/ns/shapes/trees/desc-en.jsonld"
+      }
+    ],
+    "http://www.w3.org/ns/shapetrees#describes": [
+      {
+        "@id": "https://pondersource.com/ns/shapes/trees/ContactGroup.jsonld"
+      }
+    ]
+  },
+  {
+    "@id": "https://pondersource.com/ns/shapes/trees/desc-en.jsonld",
+    "http://www.w3.org/ns/shapetrees#usesLanguage": [
+      {
+        "@value": "en",
+        "@type": "http://www.w3.org/2001/XMLSchema#language"
+      }
+    ]
+  }
+]

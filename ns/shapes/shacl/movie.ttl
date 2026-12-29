@@ -1,0 +1,91 @@
+# Made by shapes/build.mjs in https://github.com/pondersource/data-modules. Do not edit.
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://pondersource.com/ns/shapes/shacl/movie.ttl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:Movie
+  a sh:NodeShape ;
+  sh:name "Movie" ;
+  sh:property [
+    sh:path rdf:type ;
+    sh:hasValue schema:Movie
+  ] ;
+  sh:property [
+    sh:path schema:name ;
+    sh:name "name" ;
+    sh:datatype xsd:string ;
+    sh:pattern "[^ \\n\\r\\t]" ;
+    sh:minCount 1 ;
+    sh:maxCount 1
+  ] ;
+  sh:property [
+    sh:path schema:description ;
+    sh:name "description" ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1
+  ] ;
+  sh:property [
+    sh:path schema:datePublished ;
+    sh:name "published" ;
+    sh:datatype xsd:dateTime ;
+    sh:maxCount 1
+  ] ;
+  sh:property [
+    sh:path schema:image ;
+    sh:name "image" ;
+    sh:nodeKind sh:IRI ;
+    sh:maxCount 1
+  ] ;
+  sh:property [
+    sh:path schema:sameAs ;
+    sh:name "sameAs" ;
+    sh:nodeKind sh:IRI
+  ] ;
+  sh:property [
+    sh:path dcterms:created ;
+    sh:name "createdAt" ;
+    sh:datatype xsd:dateTime ;
+    sh:maxCount 1
+  ] ;
+  sh:property [
+    sh:path dcterms:modified ;
+    sh:name "updatedAt" ;
+    sh:datatype xsd:dateTime ;
+    sh:maxCount 1
+  ] .
+
+shape:WatchAction
+  a sh:NodeShape ;
+  sh:name "WatchAction" ;
+  sh:property [
+    sh:path rdf:type ;
+    sh:hasValue schema:WatchAction
+  ] ;
+  sh:property [
+    sh:path schema:object ;
+    sh:name "of" ;
+    sh:nodeKind sh:IRI ;
+    sh:minCount 1 ;
+    sh:maxCount 1
+  ] ;
+  sh:property [
+    sh:path schema:endTime ;
+    sh:name "endTime" ;
+    sh:datatype xsd:dateTime ;
+    sh:maxCount 1
+  ] ;
+  sh:property [
+    sh:path schema:startTime ;
+    sh:name "startTime" ;
+    sh:datatype xsd:dateTime ;
+    sh:maxCount 1
+  ] ;
+  sh:property [
+    sh:path dcterms:created ;
+    sh:name "createdAt" ;
+    sh:datatype xsd:dateTime ;
+    sh:maxCount 1
+  ] .

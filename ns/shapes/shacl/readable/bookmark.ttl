@@ -1,0 +1,107 @@
+# Made by shapes/build.mjs in https://github.com/pondersource/data-modules. Do not edit.
+@prefix as: <https://www.w3.org/ns/activitystreams#> .
+@prefix bookmark: <http://www.w3.org/2002/01/bookmark#> .
+@prefix crdt: <https://vocab.noeldemartin.com/crdt/> .
+@prefix crdt-old: <http://soukai-solid.com/crdt/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://pondersource.com/ns/shapes/shacl/readable/bookmark.ttl#> .
+
+shape:ReadableBookmark
+  a sh:NodeShape ;
+  sh:name "ReadableBookmark" ;
+  sh:targetClass bookmark:Bookmark ;
+  sh:targetClass bookmark:BookMark ;
+  sh:or ( [ sh:class bookmark:Bookmark ] [ sh:class bookmark:BookMark ] [ sh:class as:Note ] ) ;
+  sh:property [
+    sh:path dcterms:title ;
+    sh:name "title" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path rdfs:label ;
+    sh:name "title" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path as:name ;
+    sh:name "title" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path bookmark:recalls ;
+    sh:name "url"
+  ] ;
+  sh:property [
+    sh:path as:url ;
+    sh:name "url"
+  ] ;
+  sh:property [
+    sh:path dcterms:description ;
+    sh:name "description" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path as:summary ;
+    sh:name "description" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path bookmark:hasTopic ;
+    sh:name "tags"
+  ] ;
+  sh:property [
+    sh:path dcterms:creator ;
+    sh:name "creator"
+  ] ;
+  sh:property [
+    sh:path as:actor ;
+    sh:name "creator"
+  ] ;
+  sh:property [
+    sh:path foaf:maker ;
+    sh:name "creator"
+  ] ;
+  sh:property [
+    sh:path dcterms:created ;
+    sh:name "createdAt" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path as:published ;
+    sh:name "createdAt" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path crdt:createdAt ;
+    sh:name "createdAt" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path crdt-old:createdAt ;
+    sh:name "createdAt" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path dcterms:updated ;
+    sh:name "updatedAt" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path as:updated ;
+    sh:name "updatedAt" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path crdt:updatedAt ;
+    sh:name "updatedAt" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path crdt-old:updatedAt ;
+    sh:name "updatedAt" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:or ( [ sh:property [ sh:path bookmark:recalls ; sh:minCount 1 ] ] [ sh:property [ sh:path as:url ; sh:minCount 1 ] ] ) .

@@ -1,0 +1,62 @@
+# Made by shapes/build.mjs in https://github.com/pondersource/data-modules. Do not edit.
+@prefix ical: <http://www.w3.org/2002/12/cal/ical#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://pondersource.com/ns/shapes/shacl/task.ttl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:Task
+  a sh:NodeShape ;
+  sh:name "Task" ;
+  sh:property [
+    sh:path rdf:type ;
+    sh:hasValue schema:Action
+  ] ;
+  sh:property [
+    sh:path rdf:type ;
+    sh:hasValue ical:Vtodo
+  ] ;
+  sh:property [
+    sh:path schema:name ;
+    sh:name "title" ;
+    sh:datatype xsd:string ;
+    sh:minCount 1 ;
+    sh:maxCount 1
+  ] ;
+  sh:property [
+    sh:path schema:description ;
+    sh:name "description" ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1
+  ] ;
+  sh:property [
+    sh:path schema:actionStatus ;
+    sh:name "actionStatus" ;
+    sh:in ( schema:PotentialActionStatus schema:CompletedActionStatus ) ;
+    sh:maxCount 1
+  ] ;
+  sh:property [
+    sh:path ical:status ;
+    sh:name "status" ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1
+  ] ;
+  sh:property [
+    sh:path ical:priority ;
+    sh:name "priority" ;
+    sh:datatype xsd:integer ;
+    sh:maxCount 1
+  ] ;
+  sh:property [
+    sh:path ical:due ;
+    sh:name "dueDate" ;
+    sh:datatype xsd:dateTime ;
+    sh:maxCount 1
+  ] ;
+  sh:property [
+    sh:path ical:completed ;
+    sh:name "completedAt" ;
+    sh:datatype xsd:dateTime ;
+    sh:maxCount 1
+  ] .

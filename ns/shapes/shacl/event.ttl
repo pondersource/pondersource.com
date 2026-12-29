@@ -1,0 +1,100 @@
+# Made by shapes/build.mjs in https://github.com/pondersource/data-modules. Do not edit.
+@prefix cal: <https://pondersource.com/ns/calendar/> .
+@prefix ical: <http://www.w3.org/2002/12/cal/ical#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://pondersource.com/ns/shapes/shacl/event.ttl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:Event
+  a sh:NodeShape ;
+  sh:name "Event" ;
+  sh:property [
+    sh:path rdf:type ;
+    sh:hasValue ical:Vevent
+  ] ;
+  sh:property [
+    sh:path ical:uid ;
+    sh:name "uid" ;
+    sh:datatype xsd:string ;
+    sh:minCount 1 ;
+    sh:maxCount 1
+  ] ;
+  sh:property [
+    sh:path ical:summary ;
+    sh:name "title" ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1
+  ] ;
+  sh:property [
+    sh:path ical:description ;
+    sh:name "description" ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1
+  ] ;
+  sh:property [
+    sh:path ical:location ;
+    sh:name "location" ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1
+  ] ;
+  sh:property [
+    sh:path ical:duration ;
+    sh:name "duration" ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1
+  ] ;
+  sh:property [
+    sh:path ical:dtstart ;
+    sh:name "start" ;
+    sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:date ] ) ;
+    sh:minCount 1 ;
+    sh:maxCount 1
+  ] ;
+  sh:property [
+    sh:path ical:dtend ;
+    sh:name "end" ;
+    sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:date ] ) ;
+    sh:maxCount 1
+  ] ;
+  sh:property [
+    sh:path ical:recurrenceId ;
+    sh:name "recurrenceId" ;
+    sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:date ] ) ;
+    sh:maxCount 1
+  ] ;
+  sh:property [
+    sh:path cal:startTimezone ;
+    sh:name "startTimezone" ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1
+  ] ;
+  sh:property [
+    sh:path cal:endTimezone ;
+    sh:name "endTimezone" ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1
+  ] ;
+  sh:property [
+    sh:path cal:recurrenceIdTimezone ;
+    sh:name "recurrenceIdTimezone" ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1
+  ] ;
+  sh:property [
+    sh:path ical:rrule ;
+    sh:name "rules" ;
+    sh:datatype xsd:string
+  ] ;
+  sh:property [
+    sh:path cal:recurrence ;
+    sh:name "recurrence" ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1
+  ] ;
+  sh:property [
+    sh:path cal:sources ;
+    sh:name "sources" ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1
+  ] .

@@ -1,0 +1,25 @@
+# Made by shapes/build.mjs in https://github.com/pondersource/data-modules. Do not edit.
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX ical: <http://www.w3.org/2002/12/cal/ical#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX shape: <https://pondersource.com/ns/shapes/shex/task-column.shex#>
+PREFIX wf: <http://www.w3.org/2005/01/wf/flow#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+shape:TaskColumn EXTRA a {
+  a [ wf:Tracker ] ;
+  dcterms:title xsd:string // rdfs:label "title" ;
+  dcterms:created xsd:string ? // rdfs:label "created" ;
+  wf:initialState xsd:string ? // rdfs:label "initialState" ;
+  wf:issue @shape:TaskCard * // rdfs:label "cards"
+}
+
+shape:TaskCard EXTRA a {
+  a [ ical:Vtodo ] ;
+  ical:summary xsd:string // rdfs:label "title" ;
+  ical:description xsd:string ? // rdfs:label "description" ;
+  ical:status xsd:string ? // rdfs:label "status" ;
+  ical:due xsd:string ? // rdfs:label "dueDate" ;
+  dcterms:created xsd:string ? // rdfs:label "created" ;
+  ical:lastModified xsd:string ? // rdfs:label "modified"
+}

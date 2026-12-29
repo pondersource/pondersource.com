@@ -1,0 +1,79 @@
+[
+  {
+    "@id": "https://pondersource.com/ns/shapes/trees/Deck.jsonld",
+    "@type": [
+      "http://www.w3.org/ns/shapetrees#ShapeTree"
+    ],
+    "http://www.w3.org/ns/shapetrees#expectsType": [
+      {
+        "@id": "http://www.w3.org/ns/shapetrees#Resource"
+      }
+    ],
+    "http://www.w3.org/ns/shapetrees#shape": [
+      {
+        "@id": "https://pondersource.com/ns/shapes/shex/deck.shex#Deck"
+      }
+    ],
+    "http://www.w3.org/ns/shapetrees#describesInstance": [
+      {
+        "@id": "http://purl.org/dc/terms/title"
+      }
+    ],
+    "http://www.w3.org/ns/shapetrees#references": [
+      {
+        "@id": "https://pondersource.com/ns/shapes/trees/Deck.jsonld#DeckCards"
+      },
+      {
+        "@id": "https://pondersource.com/ns/shapes/trees/Deck.jsonld#DeckReviews"
+      }
+    ]
+  },
+  {
+    "@id": "https://pondersource.com/ns/shapes/trees/Deck.jsonld#DeckCards",
+    "http://www.w3.org/ns/shapetrees#hasShapeTree": [
+      {
+        "@id": "https://pondersource.com/ns/shapes/trees/DeckCards.jsonld"
+      }
+    ],
+    "http://www.w3.org/ns/shapetrees#viaPredicate": [
+      {
+        "@id": "https://solid-memo.com/ns/vocab/v1.ttl#cardsDocument"
+      }
+    ]
+  },
+  {
+    "@id": "https://pondersource.com/ns/shapes/trees/Deck.jsonld#DeckReviews",
+    "http://www.w3.org/ns/shapetrees#hasShapeTree": [
+      {
+        "@id": "https://pondersource.com/ns/shapes/trees/DeckReviews.jsonld"
+      }
+    ],
+    "http://www.w3.org/ns/shapetrees#viaPredicate": [
+      {
+        "@id": "https://solid-memo.com/ns/vocab/v1.ttl#reviewsDocument"
+      }
+    ]
+  },
+  {
+    "@id": "https://pondersource.com/ns/shapes/trees/desc-en.jsonld#Deck",
+    "http://www.w3.org/ns/shapetrees#inDescriptionSet": [
+      {
+        "@id": "https://pondersource.com/ns/shapes/trees/desc-en.jsonld"
+      }
+    ],
+    "http://www.w3.org/ns/shapetrees#describes": [
+      {
+        "@id": "https://pondersource.com/ns/shapes/trees/Deck.jsonld"
+      }
+    ]
+  },
+  {
+    "@id": "https://pondersource.com/ns/shapes/trees/desc-en.jsonld",
+    "http://www.w3.org/ns/shapetrees#usesLanguage": [
+      {
+        "@value": "en",
+        "@type": "http://www.w3.org/2001/XMLSchema#language"
+      }
+    ]
+  }
+]

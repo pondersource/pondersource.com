@@ -1,0 +1,67 @@
+# Made by shapes/build.mjs in https://github.com/pondersource/data-modules. Do not edit.
+@prefix crdt: <https://vocab.noeldemartin.com/crdt/> .
+@prefix crdt-old: <http://soukai-solid.com/crdt/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://pondersource.com/ns/shapes/shacl/readable/movie.ttl#> .
+
+shape:ReadableMovie
+  a sh:NodeShape ;
+  sh:name "ReadableMovie" ;
+  sh:targetClass schema:Movie ;
+  sh:class schema:Movie ;
+  sh:property [
+    sh:path schema:name ;
+    sh:name "name" ;
+    sh:nodeKind sh:Literal ;
+    sh:minCount 1
+  ] ;
+  sh:property [
+    sh:path schema:description ;
+    sh:name "description" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path schema:datePublished ;
+    sh:name "published" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path schema:image ;
+    sh:name "image"
+  ] ;
+  sh:property [
+    sh:path schema:sameAs ;
+    sh:name "sameAs"
+  ] ;
+  sh:property [
+    sh:path dcterms:created ;
+    sh:name "createdAt" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path crdt:createdAt ;
+    sh:name "createdAt" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path crdt-old:createdAt ;
+    sh:name "createdAt" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path dcterms:modified ;
+    sh:name "updatedAt" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path crdt:updatedAt ;
+    sh:name "updatedAt" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path crdt-old:updatedAt ;
+    sh:name "updatedAt" ;
+    sh:nodeKind sh:Literal
+  ] .

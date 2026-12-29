@@ -1,0 +1,18 @@
+# Made by shapes/build.mjs in https://github.com/pondersource/data-modules. Do not edit.
+PREFIX ical: <http://www.w3.org/2002/12/cal/ical#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX shape: <https://pondersource.com/ns/shapes/shex/task.shex#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+shape:Task EXTRA a {
+  a [ schema:Action ] ;
+  a [ ical:Vtodo ] ;
+  schema:name xsd:string // rdfs:label "title" ;
+  schema:description xsd:string ? // rdfs:label "description" ;
+  schema:actionStatus [ schema:PotentialActionStatus schema:CompletedActionStatus ] ? // rdfs:label "actionStatus" ;
+  ical:status xsd:string ? // rdfs:label "status" ;
+  ical:priority xsd:integer ? // rdfs:label "priority" ;
+  ical:due xsd:dateTime ? // rdfs:label "dueDate" ;
+  ical:completed xsd:dateTime ? // rdfs:label "completedAt"
+}

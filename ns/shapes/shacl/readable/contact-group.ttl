@@ -1,0 +1,20 @@
+# Made by shapes/build.mjs in https://github.com/pondersource/data-modules. Do not edit.
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://pondersource.com/ns/shapes/shacl/readable/contact-group.ttl#> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+
+shape:ReadableContactGroup
+  a sh:NodeShape ;
+  sh:name "ReadableContactGroup" ;
+  sh:targetClass vcard:Group ;
+  sh:class vcard:Group ;
+  sh:property [
+    sh:path vcard:fn ;
+    sh:name "name" ;
+    sh:nodeKind sh:Literal ;
+    sh:minCount 1
+  ] ;
+  sh:property [
+    sh:path vcard:hasMember ;
+    sh:name "members"
+  ] .

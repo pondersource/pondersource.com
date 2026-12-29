@@ -1,0 +1,77 @@
+# Made by shapes/build.mjs in https://github.com/pondersource/data-modules. Do not edit.
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix ical: <http://www.w3.org/2002/12/cal/ical#> .
+@prefix meeting: <http://www.w3.org/ns/pim/meeting#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://pondersource.com/ns/shapes/shacl/chat.ttl#> .
+@prefix ui: <http://www.w3.org/ns/ui#> .
+@prefix wf: <http://www.w3.org/2005/01/wf/flow#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:Chat
+  a sh:NodeShape ;
+  sh:name "Chat" ;
+  sh:property [
+    sh:path rdf:type ;
+    sh:hasValue meeting:LongChat
+  ] ;
+  sh:property [
+    sh:path dc:title ;
+    sh:name "title" ;
+    sh:datatype xsd:string ;
+    sh:minCount 1 ;
+    sh:maxCount 1
+  ] ;
+  sh:property [
+    sh:path dc:author ;
+    sh:name "author" ;
+    sh:nodeKind sh:IRI ;
+    sh:maxCount 1
+  ] ;
+  sh:property [
+    sh:path dc:created ;
+    sh:name "created" ;
+    sh:datatype xsd:dateTime ;
+    sh:maxCount 1
+  ] ;
+  sh:property [
+    sh:path wf:participation ;
+    sh:name "participations" ;
+    sh:node shape:ChatParticipation
+  ] ;
+  sh:property [
+    sh:path ui:sharedPreferences ;
+    sh:name "sharedPreferences" ;
+    sh:nodeKind sh:IRI ;
+    sh:maxCount 1
+  ] ;
+  sh:property [
+    sh:path wf:message ;
+    sh:name "messages" ;
+    sh:nodeKind sh:IRI
+  ] .
+
+shape:ChatParticipation
+  a sh:NodeShape ;
+  sh:name "ChatParticipation" ;
+  sh:property [
+    sh:path wf:participant ;
+    sh:name "participant" ;
+    sh:nodeKind sh:IRI ;
+    sh:minCount 1 ;
+    sh:maxCount 1
+  ] ;
+  sh:property [
+    sh:path ical:dtstart ;
+    sh:name "startedAt" ;
+    sh:datatype xsd:dateTime ;
+    sh:minCount 1 ;
+    sh:maxCount 1
+  ] ;
+  sh:property [
+    sh:path ui:backgroundColor ;
+    sh:name "backgroundColor" ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1
+  ] .

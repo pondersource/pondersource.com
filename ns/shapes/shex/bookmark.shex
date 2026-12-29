@@ -1,0 +1,17 @@
+# Made by shapes/build.mjs in https://github.com/pondersource/data-modules. Do not edit.
+PREFIX bookmark: <http://www.w3.org/2002/01/bookmark#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX shape: <https://pondersource.com/ns/shapes/shex/bookmark.shex#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+shape:Bookmark EXTRA a {
+  a [ bookmark:Bookmark ] ;
+  dcterms:title xsd:string ? // rdfs:label "title" ;
+  bookmark:recalls IRI // rdfs:label "url" ;
+  dcterms:description xsd:string ? // rdfs:label "description" ;
+  bookmark:hasTopic (IRI OR xsd:string) * // rdfs:label "tags" ;
+  dcterms:creator IRI ? // rdfs:label "creator" ;
+  dcterms:created xsd:dateTime ? // rdfs:label "createdAt" ;
+  dcterms:updated xsd:dateTime ? // rdfs:label "updatedAt"
+}

@@ -1,0 +1,25 @@
+# Made by shapes/build.mjs in https://github.com/pondersource/data-modules. Do not edit.
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX ical: <http://www.w3.org/2002/12/cal/ical#>
+PREFIX meeting: <http://www.w3.org/ns/pim/meeting#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX shape: <https://pondersource.com/ns/shapes/shex/chat.shex#>
+PREFIX ui: <http://www.w3.org/ns/ui#>
+PREFIX wf: <http://www.w3.org/2005/01/wf/flow#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+shape:Chat EXTRA a {
+  a [ meeting:LongChat ] ;
+  dc:title xsd:string // rdfs:label "title" ;
+  dc:author IRI ? // rdfs:label "author" ;
+  dc:created xsd:dateTime ? // rdfs:label "created" ;
+  wf:participation @shape:ChatParticipation * // rdfs:label "participations" ;
+  ui:sharedPreferences IRI ? // rdfs:label "sharedPreferences" ;
+  wf:message IRI * // rdfs:label "messages"
+}
+
+shape:ChatParticipation {
+  wf:participant IRI // rdfs:label "participant" ;
+  ical:dtstart xsd:dateTime // rdfs:label "startedAt" ;
+  ui:backgroundColor xsd:string ? // rdfs:label "backgroundColor"
+}

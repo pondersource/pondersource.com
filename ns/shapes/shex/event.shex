@@ -1,0 +1,24 @@
+# Made by shapes/build.mjs in https://github.com/pondersource/data-modules. Do not edit.
+PREFIX cal: <https://pondersource.com/ns/calendar/>
+PREFIX ical: <http://www.w3.org/2002/12/cal/ical#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX shape: <https://pondersource.com/ns/shapes/shex/event.shex#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+shape:Event EXTRA a {
+  a [ ical:Vevent ] ;
+  ical:uid xsd:string // rdfs:label "uid" ;
+  ical:summary xsd:string ? // rdfs:label "title" ;
+  ical:description xsd:string ? // rdfs:label "description" ;
+  ical:location xsd:string ? // rdfs:label "location" ;
+  ical:duration xsd:string ? // rdfs:label "duration" ;
+  ical:dtstart (xsd:dateTime OR xsd:date) // rdfs:label "start" ;
+  ical:dtend (xsd:dateTime OR xsd:date) ? // rdfs:label "end" ;
+  ical:recurrenceId (xsd:dateTime OR xsd:date) ? // rdfs:label "recurrenceId" ;
+  cal:startTimezone xsd:string ? // rdfs:label "startTimezone" ;
+  cal:endTimezone xsd:string ? // rdfs:label "endTimezone" ;
+  cal:recurrenceIdTimezone xsd:string ? // rdfs:label "recurrenceIdTimezone" ;
+  ical:rrule xsd:string * // rdfs:label "rules" ;
+  cal:recurrence xsd:string ? // rdfs:label "recurrence" ;
+  cal:sources xsd:string ? // rdfs:label "sources"
+}

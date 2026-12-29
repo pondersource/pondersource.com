@@ -1,0 +1,22 @@
+# Made by shapes/build.mjs in https://github.com/pondersource/data-modules. Do not edit.
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX shape: <https://pondersource.com/ns/shapes/shex/readable/card.shex#>
+PREFIX sm: <https://solid-memo.com/ns/vocab/v1.ttl#>
+
+shape:ReadableCard EXTRA a {
+  a [ sm:Card ] + ;
+  sm:front LITERAL * // rdfs:label "front" ;
+  sm:back LITERAL * // rdfs:label "back" ;
+  sm:frontImage . * // rdfs:label "frontImage" ;
+  sm:backImage . * // rdfs:label "backImage" ;
+  sm:frontNote LITERAL * // rdfs:label "frontNote" ;
+  sm:backNote LITERAL * // rdfs:label "backNote" ;
+  sm:frontLabel LITERAL * // rdfs:label "frontLabel" ;
+  sm:backLabel LITERAL * // rdfs:label "backLabel" ;
+  sm:textFormat . * // rdfs:label "textFormat" ;
+  owl:deprecated LITERAL * // rdfs:label "retired" ;
+  dcterms:created LITERAL * // rdfs:label "createdAt" ;
+  sm:formatVersion LITERAL * // rdfs:label "formatVersion"
+} AND ({ sm:front . + } OR { sm:frontImage . + }) AND ({ sm:back . + } OR { sm:backImage . + })

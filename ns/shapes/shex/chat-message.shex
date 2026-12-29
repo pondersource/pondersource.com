@@ -1,0 +1,13 @@
+# Made by shapes/build.mjs in https://github.com/pondersource/data-modules. Do not edit.
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX shape: <https://pondersource.com/ns/shapes/shex/chat-message.shex#>
+PREFIX sioc: <http://rdfs.org/sioc/ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+shape:ChatMessage {
+  sioc:content xsd:string // rdfs:label "content" ;
+  foaf:maker IRI // rdfs:label "author" ;
+  dcterms:created xsd:dateTime // rdfs:label "created"
+}

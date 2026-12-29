@@ -1,0 +1,366 @@
+[
+  {
+    "@id": "https://pondersource.com/ns/shapes/trees/desc-en.jsonld",
+    "@type": [
+      "http://www.w3.org/ns/shapetrees#DescriptionSet"
+    ],
+    "http://www.w3.org/ns/shapetrees#usesLanguage": [
+      {
+        "@value": "en",
+        "@type": "http://www.w3.org/2001/XMLSchema#language"
+      }
+    ]
+  },
+  {
+    "@id": "https://pondersource.com/ns/shapes/trees/desc-en.jsonld#Bookmark",
+    "@type": [
+      "http://www.w3.org/ns/shapetrees#Description"
+    ],
+    "http://www.w3.org/ns/shapetrees#inDescriptionSet": [
+      {
+        "@id": "https://pondersource.com/ns/shapes/trees/desc-en.jsonld"
+      }
+    ],
+    "http://www.w3.org/ns/shapetrees#describes": [
+      {
+        "@id": "https://pondersource.com/ns/shapes/trees/Bookmark.jsonld"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#prefLabel": [
+      {
+        "@value": "Bookmarks",
+        "@language": "en"
+      }
+    ]
+  },
+  {
+    "@id": "https://pondersource.com/ns/shapes/trees/desc-en.jsonld#Chat",
+    "@type": [
+      "http://www.w3.org/ns/shapetrees#Description"
+    ],
+    "http://www.w3.org/ns/shapetrees#inDescriptionSet": [
+      {
+        "@id": "https://pondersource.com/ns/shapes/trees/desc-en.jsonld"
+      }
+    ],
+    "http://www.w3.org/ns/shapetrees#describes": [
+      {
+        "@id": "https://pondersource.com/ns/shapes/trees/Chat.jsonld"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#prefLabel": [
+      {
+        "@value": "Chats",
+        "@language": "en"
+      }
+    ]
+  },
+  {
+    "@id": "https://pondersource.com/ns/shapes/trees/desc-en.jsonld#ChatMessage",
+    "@type": [
+      "http://www.w3.org/ns/shapetrees#Description"
+    ],
+    "http://www.w3.org/ns/shapetrees#inDescriptionSet": [
+      {
+        "@id": "https://pondersource.com/ns/shapes/trees/desc-en.jsonld"
+      }
+    ],
+    "http://www.w3.org/ns/shapetrees#describes": [
+      {
+        "@id": "https://pondersource.com/ns/shapes/trees/ChatMessage.jsonld"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#prefLabel": [
+      {
+        "@value": "Chat messages",
+        "@language": "en"
+      }
+    ]
+  },
+  {
+    "@id": "https://pondersource.com/ns/shapes/trees/desc-en.jsonld#Contact",
+    "@type": [
+      "http://www.w3.org/ns/shapetrees#Description"
+    ],
+    "http://www.w3.org/ns/shapetrees#inDescriptionSet": [
+      {
+        "@id": "https://pondersource.com/ns/shapes/trees/desc-en.jsonld"
+      }
+    ],
+    "http://www.w3.org/ns/shapetrees#describes": [
+      {
+        "@id": "https://pondersource.com/ns/shapes/trees/Contact.jsonld"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#prefLabel": [
+      {
+        "@value": "Contacts",
+        "@language": "en"
+      }
+    ]
+  },
+  {
+    "@id": "https://pondersource.com/ns/shapes/trees/desc-en.jsonld#ContactGroup",
+    "@type": [
+      "http://www.w3.org/ns/shapetrees#Description"
+    ],
+    "http://www.w3.org/ns/shapetrees#inDescriptionSet": [
+      {
+        "@id": "https://pondersource.com/ns/shapes/trees/desc-en.jsonld"
+      }
+    ],
+    "http://www.w3.org/ns/shapetrees#describes": [
+      {
+        "@id": "https://pondersource.com/ns/shapes/trees/ContactGroup.jsonld"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#prefLabel": [
+      {
+        "@value": "Contact groups",
+        "@language": "en"
+      }
+    ]
+  },
+  {
+    "@id": "https://pondersource.com/ns/shapes/trees/desc-en.jsonld#Deck",
+    "@type": [
+      "http://www.w3.org/ns/shapetrees#Description"
+    ],
+    "http://www.w3.org/ns/shapetrees#inDescriptionSet": [
+      {
+        "@id": "https://pondersource.com/ns/shapes/trees/desc-en.jsonld"
+      }
+    ],
+    "http://www.w3.org/ns/shapetrees#describes": [
+      {
+        "@id": "https://pondersource.com/ns/shapes/trees/Deck.jsonld"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#prefLabel": [
+      {
+        "@value": "Flashcard decks",
+        "@language": "en"
+      }
+    ]
+  },
+  {
+    "@id": "https://pondersource.com/ns/shapes/trees/desc-en.jsonld#Event",
+    "@type": [
+      "http://www.w3.org/ns/shapetrees#Description"
+    ],
+    "http://www.w3.org/ns/shapetrees#inDescriptionSet": [
+      {
+        "@id": "https://pondersource.com/ns/shapes/trees/desc-en.jsonld"
+      }
+    ],
+    "http://www.w3.org/ns/shapetrees#describes": [
+      {
+        "@id": "https://pondersource.com/ns/shapes/trees/Event.jsonld"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#prefLabel": [
+      {
+        "@value": "Events",
+        "@language": "en"
+      }
+    ]
+  },
+  {
+    "@id": "https://pondersource.com/ns/shapes/trees/desc-en.jsonld#Movie",
+    "@type": [
+      "http://www.w3.org/ns/shapetrees#Description"
+    ],
+    "http://www.w3.org/ns/shapetrees#inDescriptionSet": [
+      {
+        "@id": "https://pondersource.com/ns/shapes/trees/desc-en.jsonld"
+      }
+    ],
+    "http://www.w3.org/ns/shapetrees#describes": [
+      {
+        "@id": "https://pondersource.com/ns/shapes/trees/Movie.jsonld"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#prefLabel": [
+      {
+        "@value": "Movies",
+        "@language": "en"
+      }
+    ]
+  },
+  {
+    "@id": "https://pondersource.com/ns/shapes/trees/desc-en.jsonld#Note",
+    "@type": [
+      "http://www.w3.org/ns/shapetrees#Description"
+    ],
+    "http://www.w3.org/ns/shapetrees#inDescriptionSet": [
+      {
+        "@id": "https://pondersource.com/ns/shapes/trees/desc-en.jsonld"
+      }
+    ],
+    "http://www.w3.org/ns/shapetrees#describes": [
+      {
+        "@id": "https://pondersource.com/ns/shapes/trees/Note.jsonld"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#prefLabel": [
+      {
+        "@value": "Notes",
+        "@language": "en"
+      }
+    ]
+  },
+  {
+    "@id": "https://pondersource.com/ns/shapes/trees/desc-en.jsonld#Recipe",
+    "@type": [
+      "http://www.w3.org/ns/shapetrees#Description"
+    ],
+    "http://www.w3.org/ns/shapetrees#inDescriptionSet": [
+      {
+        "@id": "https://pondersource.com/ns/shapes/trees/desc-en.jsonld"
+      }
+    ],
+    "http://www.w3.org/ns/shapetrees#describes": [
+      {
+        "@id": "https://pondersource.com/ns/shapes/trees/Recipe.jsonld"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#prefLabel": [
+      {
+        "@value": "Recipes",
+        "@language": "en"
+      }
+    ]
+  },
+  {
+    "@id": "https://pondersource.com/ns/shapes/trees/desc-en.jsonld#Task",
+    "@type": [
+      "http://www.w3.org/ns/shapetrees#Description"
+    ],
+    "http://www.w3.org/ns/shapetrees#inDescriptionSet": [
+      {
+        "@id": "https://pondersource.com/ns/shapes/trees/desc-en.jsonld"
+      }
+    ],
+    "http://www.w3.org/ns/shapetrees#describes": [
+      {
+        "@id": "https://pondersource.com/ns/shapes/trees/Task.jsonld"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#prefLabel": [
+      {
+        "@value": "Tasks",
+        "@language": "en"
+      }
+    ]
+  },
+  {
+    "@id": "https://pondersource.com/ns/shapes/trees/desc-en.jsonld#TaskColumn",
+    "@type": [
+      "http://www.w3.org/ns/shapetrees#Description"
+    ],
+    "http://www.w3.org/ns/shapetrees#inDescriptionSet": [
+      {
+        "@id": "https://pondersource.com/ns/shapes/trees/desc-en.jsonld"
+      }
+    ],
+    "http://www.w3.org/ns/shapetrees#describes": [
+      {
+        "@id": "https://pondersource.com/ns/shapes/trees/TaskColumn.jsonld"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#prefLabel": [
+      {
+        "@value": "Task columns",
+        "@language": "en"
+      }
+    ]
+  },
+  {
+    "@id": "https://pondersource.com/ns/shapes/trees/desc-en.jsonld#Tracker",
+    "@type": [
+      "http://www.w3.org/ns/shapetrees#Description"
+    ],
+    "http://www.w3.org/ns/shapetrees#inDescriptionSet": [
+      {
+        "@id": "https://pondersource.com/ns/shapes/trees/desc-en.jsonld"
+      }
+    ],
+    "http://www.w3.org/ns/shapetrees#describes": [
+      {
+        "@id": "https://pondersource.com/ns/shapes/trees/Tracker.jsonld"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#prefLabel": [
+      {
+        "@value": "Issue trackers",
+        "@language": "en"
+      }
+    ]
+  },
+  {
+    "@id": "https://pondersource.com/ns/shapes/trees/desc-en.jsonld#DeckCards",
+    "@type": [
+      "http://www.w3.org/ns/shapetrees#Description"
+    ],
+    "http://www.w3.org/ns/shapetrees#inDescriptionSet": [
+      {
+        "@id": "https://pondersource.com/ns/shapes/trees/desc-en.jsonld"
+      }
+    ],
+    "http://www.w3.org/ns/shapetrees#describes": [
+      {
+        "@id": "https://pondersource.com/ns/shapes/trees/DeckCards.jsonld"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#prefLabel": [
+      {
+        "@value": "Flashcards of a deck",
+        "@language": "en"
+      }
+    ]
+  },
+  {
+    "@id": "https://pondersource.com/ns/shapes/trees/desc-en.jsonld#DeckReviews",
+    "@type": [
+      "http://www.w3.org/ns/shapetrees#Description"
+    ],
+    "http://www.w3.org/ns/shapetrees#inDescriptionSet": [
+      {
+        "@id": "https://pondersource.com/ns/shapes/trees/desc-en.jsonld"
+      }
+    ],
+    "http://www.w3.org/ns/shapetrees#describes": [
+      {
+        "@id": "https://pondersource.com/ns/shapes/trees/DeckReviews.jsonld"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#prefLabel": [
+      {
+        "@value": "Study progress of a deck",
+        "@language": "en"
+      }
+    ]
+  },
+  {
+    "@id": "https://pondersource.com/ns/shapes/trees/desc-en.jsonld#TrackerIssues",
+    "@type": [
+      "http://www.w3.org/ns/shapetrees#Description"
+    ],
+    "http://www.w3.org/ns/shapetrees#inDescriptionSet": [
+      {
+        "@id": "https://pondersource.com/ns/shapes/trees/desc-en.jsonld"
+      }
+    ],
+    "http://www.w3.org/ns/shapetrees#describes": [
+      {
+        "@id": "https://pondersource.com/ns/shapes/trees/TrackerIssues.jsonld"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#prefLabel": [
+      {
+        "@value": "Issues of a tracker",
+        "@language": "en"
+      }
+    ]
+  }
+]

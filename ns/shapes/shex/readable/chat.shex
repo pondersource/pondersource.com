@@ -1,0 +1,17 @@
+# Made by shapes/build.mjs in https://github.com/pondersource/data-modules. Do not edit.
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX meeting: <http://www.w3.org/ns/pim/meeting#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX shape: <https://pondersource.com/ns/shapes/shex/readable/chat.shex#>
+PREFIX ui: <http://www.w3.org/ns/ui#>
+PREFIX wf: <http://www.w3.org/2005/01/wf/flow#>
+
+shape:ReadableChat EXTRA a {
+  a [ meeting:LongChat ] + ;
+  dc:title LITERAL * // rdfs:label "title" ;
+  dc:author . * // rdfs:label "author" ;
+  dc:created LITERAL * // rdfs:label "created" ;
+  wf:participation . * // rdfs:label "participations" ;
+  ui:sharedPreferences . * // rdfs:label "sharedPreferences" ;
+  wf:message . * // rdfs:label "messages"
+}

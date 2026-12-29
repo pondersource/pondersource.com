@@ -1,0 +1,17 @@
+# Made by shapes/build.mjs in https://github.com/pondersource/data-modules. Do not edit.
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX shape: <https://pondersource.com/ns/shapes/shex/readable/deck.shex#>
+PREFIX sm: <https://solid-memo.com/ns/vocab/v1.ttl#>
+
+shape:ReadableDeck EXTRA a {
+  a [ sm:Deck ] + ;
+  dcterms:title LITERAL + // rdfs:label "title" ;
+  dcterms:description LITERAL * // rdfs:label "description" ;
+  sm:studyDirection . * // rdfs:label "studyDirection" ;
+  dcterms:created LITERAL * // rdfs:label "createdAt" ;
+  dcterms:modified LITERAL * // rdfs:label "updatedAt" ;
+  sm:formatVersion LITERAL * // rdfs:label "formatVersion" ;
+  sm:cardsDocument . * // rdfs:label "cards" ;
+  sm:reviewsDocument . * // rdfs:label "reviews"
+}

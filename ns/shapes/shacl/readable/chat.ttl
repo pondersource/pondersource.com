@@ -1,0 +1,39 @@
+# Made by shapes/build.mjs in https://github.com/pondersource/data-modules. Do not edit.
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix meeting: <http://www.w3.org/ns/pim/meeting#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://pondersource.com/ns/shapes/shacl/readable/chat.ttl#> .
+@prefix ui: <http://www.w3.org/ns/ui#> .
+@prefix wf: <http://www.w3.org/2005/01/wf/flow#> .
+
+shape:ReadableChat
+  a sh:NodeShape ;
+  sh:name "ReadableChat" ;
+  sh:targetClass meeting:LongChat ;
+  sh:class meeting:LongChat ;
+  sh:property [
+    sh:path dc:title ;
+    sh:name "title" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path dc:author ;
+    sh:name "author"
+  ] ;
+  sh:property [
+    sh:path dc:created ;
+    sh:name "created" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path wf:participation ;
+    sh:name "participations"
+  ] ;
+  sh:property [
+    sh:path ui:sharedPreferences ;
+    sh:name "sharedPreferences"
+  ] ;
+  sh:property [
+    sh:path wf:message ;
+    sh:name "messages"
+  ] .

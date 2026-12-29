@@ -1,0 +1,26 @@
+# Made by shapes/build.mjs in https://github.com/pondersource/data-modules. Do not edit.
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://pondersource.com/ns/shapes/shacl/contact-group.ttl#> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ContactGroup
+  a sh:NodeShape ;
+  sh:name "ContactGroup" ;
+  sh:property [
+    sh:path rdf:type ;
+    sh:hasValue vcard:Group
+  ] ;
+  sh:property [
+    sh:path vcard:fn ;
+    sh:name "name" ;
+    sh:datatype xsd:string ;
+    sh:minCount 1 ;
+    sh:maxCount 1
+  ] ;
+  sh:property [
+    sh:path vcard:hasMember ;
+    sh:name "members" ;
+    sh:nodeKind sh:IRI
+  ] .

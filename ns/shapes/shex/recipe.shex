@@ -1,0 +1,27 @@
+# Made by shapes/build.mjs in https://github.com/pondersource/data-modules. Do not edit.
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX shape: <https://pondersource.com/ns/shapes/shex/recipe.shex#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+shape:Recipe EXTRA a {
+  a [ schema:Recipe ] ;
+  schema:name xsd:string /[^ \n\r\t]/ // rdfs:label "title" ;
+  schema:description xsd:string ? // rdfs:label "description" ;
+  schema:recipeIngredient xsd:string * // rdfs:label "ingredients" ;
+  schema:recipeInstructions @shape:RecipeStep * // rdfs:label "instructions" ;
+  schema:recipeYield xsd:string ? // rdfs:label "yield" ;
+  schema:prepTime xsd:string ? // rdfs:label "prepTime" ;
+  schema:cookTime xsd:string ? // rdfs:label "cookTime" ;
+  schema:totalTime xsd:string ? // rdfs:label "totalTime" ;
+  schema:image IRI ? // rdfs:label "image" ;
+  dcterms:created xsd:dateTime ? // rdfs:label "createdAt" ;
+  dcterms:modified xsd:dateTime ? // rdfs:label "updatedAt"
+}
+
+shape:RecipeStep EXTRA a {
+  a [ schema:HowToStep ] ;
+  schema:text xsd:string /[^ \n\r\t]/ // rdfs:label "text" ;
+  schema:position xsd:integer // rdfs:label "position"
+}

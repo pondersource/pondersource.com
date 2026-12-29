@@ -1,0 +1,71 @@
+# Made by shapes/build.mjs in https://github.com/pondersource/data-modules. Do not edit.
+@prefix st: <http://www.w3.org/ns/shapetrees#>.
+@prefix skos: <http://www.w3.org/2004/02/skos/core#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+
+<https://pondersource.com/ns/shapes/trees/desc-en.jsonld> a st:DescriptionSet;
+    st:usesLanguage "en"^^xsd:language.
+<https://pondersource.com/ns/shapes/trees/desc-en.jsonld#Bookmark> a st:Description;
+    st:inDescriptionSet <https://pondersource.com/ns/shapes/trees/desc-en.jsonld>;
+    st:describes <https://pondersource.com/ns/shapes/trees/Bookmark.jsonld>;
+    skos:prefLabel "Bookmarks"@en.
+<https://pondersource.com/ns/shapes/trees/desc-en.jsonld#Chat> a st:Description;
+    st:inDescriptionSet <https://pondersource.com/ns/shapes/trees/desc-en.jsonld>;
+    st:describes <https://pondersource.com/ns/shapes/trees/Chat.jsonld>;
+    skos:prefLabel "Chats"@en.
+<https://pondersource.com/ns/shapes/trees/desc-en.jsonld#ChatMessage> a st:Description;
+    st:inDescriptionSet <https://pondersource.com/ns/shapes/trees/desc-en.jsonld>;
+    st:describes <https://pondersource.com/ns/shapes/trees/ChatMessage.jsonld>;
+    skos:prefLabel "Chat messages"@en.
+<https://pondersource.com/ns/shapes/trees/desc-en.jsonld#Contact> a st:Description;
+    st:inDescriptionSet <https://pondersource.com/ns/shapes/trees/desc-en.jsonld>;
+    st:describes <https://pondersource.com/ns/shapes/trees/Contact.jsonld>;
+    skos:prefLabel "Contacts"@en.
+<https://pondersource.com/ns/shapes/trees/desc-en.jsonld#ContactGroup> a st:Description;
+    st:inDescriptionSet <https://pondersource.com/ns/shapes/trees/desc-en.jsonld>;
+    st:describes <https://pondersource.com/ns/shapes/trees/ContactGroup.jsonld>;
+    skos:prefLabel "Contact groups"@en.
+<https://pondersource.com/ns/shapes/trees/desc-en.jsonld#Deck> a st:Description;
+    st:inDescriptionSet <https://pondersource.com/ns/shapes/trees/desc-en.jsonld>;
+    st:describes <https://pondersource.com/ns/shapes/trees/Deck.jsonld>;
+    skos:prefLabel "Flashcard decks"@en.
+<https://pondersource.com/ns/shapes/trees/desc-en.jsonld#Event> a st:Description;
+    st:inDescriptionSet <https://pondersource.com/ns/shapes/trees/desc-en.jsonld>;
+    st:describes <https://pondersource.com/ns/shapes/trees/Event.jsonld>;
+    skos:prefLabel "Events"@en.
+<https://pondersource.com/ns/shapes/trees/desc-en.jsonld#Movie> a st:Description;
+    st:inDescriptionSet <https://pondersource.com/ns/shapes/trees/desc-en.jsonld>;
+    st:describes <https://pondersource.com/ns/shapes/trees/Movie.jsonld>;
+    skos:prefLabel "Movies"@en.
+<https://pondersource.com/ns/shapes/trees/desc-en.jsonld#Note> a st:Description;
+    st:inDescriptionSet <https://pondersource.com/ns/shapes/trees/desc-en.jsonld>;
+    st:describes <https://pondersource.com/ns/shapes/trees/Note.jsonld>;
+    skos:prefLabel "Notes"@en.
+<https://pondersource.com/ns/shapes/trees/desc-en.jsonld#Recipe> a st:Description;
+    st:inDescriptionSet <https://pondersource.com/ns/shapes/trees/desc-en.jsonld>;
+    st:describes <https://pondersource.com/ns/shapes/trees/Recipe.jsonld>;
+    skos:prefLabel "Recipes"@en.
+<https://pondersource.com/ns/shapes/trees/desc-en.jsonld#Task> a st:Description;
+    st:inDescriptionSet <https://pondersource.com/ns/shapes/trees/desc-en.jsonld>;
+    st:describes <https://pondersource.com/ns/shapes/trees/Task.jsonld>;
+    skos:prefLabel "Tasks"@en.
+<https://pondersource.com/ns/shapes/trees/desc-en.jsonld#TaskColumn> a st:Description;
+    st:inDescriptionSet <https://pondersource.com/ns/shapes/trees/desc-en.jsonld>;
+    st:describes <https://pondersource.com/ns/shapes/trees/TaskColumn.jsonld>;
+    skos:prefLabel "Task columns"@en.
+<https://pondersource.com/ns/shapes/trees/desc-en.jsonld#Tracker> a st:Description;
+    st:inDescriptionSet <https://pondersource.com/ns/shapes/trees/desc-en.jsonld>;
+    st:describes <https://pondersource.com/ns/shapes/trees/Tracker.jsonld>;
+    skos:prefLabel "Issue trackers"@en.
+<https://pondersource.com/ns/shapes/trees/desc-en.jsonld#DeckCards> a st:Description;
+    st:inDescriptionSet <https://pondersource.com/ns/shapes/trees/desc-en.jsonld>;
+    st:describes <https://pondersource.com/ns/shapes/trees/DeckCards.jsonld>;
+    skos:prefLabel "Flashcards of a deck"@en.
+<https://pondersource.com/ns/shapes/trees/desc-en.jsonld#DeckReviews> a st:Description;
+    st:inDescriptionSet <https://pondersource.com/ns/shapes/trees/desc-en.jsonld>;
+    st:describes <https://pondersource.com/ns/shapes/trees/DeckReviews.jsonld>;
+    skos:prefLabel "Study progress of a deck"@en.
+<https://pondersource.com/ns/shapes/trees/desc-en.jsonld#TrackerIssues> a st:Description;
+    st:inDescriptionSet <https://pondersource.com/ns/shapes/trees/desc-en.jsonld>;
+    st:describes <https://pondersource.com/ns/shapes/trees/TrackerIssues.jsonld>;
+    skos:prefLabel "Issues of a tracker"@en.

@@ -1,0 +1,17 @@
+# Made by shapes/build.mjs in https://github.com/pondersource/data-modules. Do not edit.
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX shape: <https://pondersource.com/ns/shapes/shex/tracker.shex#>
+PREFIX wf: <http://www.w3.org/2005/01/wf/flow#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+shape:Tracker EXTRA a {
+  a [ wf:Tracker ] ;
+  dc:title xsd:string ? // rdfs:label "title" ;
+  dc:author IRI ? // rdfs:label "author" ;
+  dc:created xsd:dateTime ? // rdfs:label "created" ;
+  wf:issueClass IRI // rdfs:label "issueClass" ;
+  wf:initialState IRI ? // rdfs:label "initialState" ;
+  wf:assigneeClass IRI ? // rdfs:label "assigneeClass" ;
+  wf:stateStore IRI // rdfs:label "stateStore"
+}
