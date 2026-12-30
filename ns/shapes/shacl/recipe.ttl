@@ -1,0 +1,104 @@
+# Made by shapes/build.mjs in https://github.com/pondersource/data-modules. Do not edit.
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://pondersource.com/ns/shapes/shacl/recipe.ttl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:Recipe
+  a sh:NodeShape ;
+  sh:name "Recipe" ;
+  sh:property [
+    sh:path rdf:type ;
+    sh:hasValue schema:Recipe
+  ] ;
+  sh:property [
+    sh:path schema:name ;
+    sh:name "title" ;
+    sh:datatype xsd:string ;
+    sh:pattern "[^ \\n\\r\\t]" ;
+    sh:minCount 1 ;
+    sh:maxCount 1
+  ] ;
+  sh:property [
+    sh:path schema:description ;
+    sh:name "description" ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1
+  ] ;
+  sh:property [
+    sh:path schema:recipeIngredient ;
+    sh:name "ingredients" ;
+    sh:datatype xsd:string
+  ] ;
+  sh:property [
+    sh:path schema:recipeInstructions ;
+    sh:name "instructions" ;
+    sh:node shape:RecipeStep
+  ] ;
+  sh:property [
+    sh:path schema:recipeYield ;
+    sh:name "yield" ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1
+  ] ;
+  sh:property [
+    sh:path schema:prepTime ;
+    sh:name "prepTime" ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1
+  ] ;
+  sh:property [
+    sh:path schema:cookTime ;
+    sh:name "cookTime" ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1
+  ] ;
+  sh:property [
+    sh:path schema:totalTime ;
+    sh:name "totalTime" ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1
+  ] ;
+  sh:property [
+    sh:path schema:image ;
+    sh:name "image" ;
+    sh:nodeKind sh:IRI ;
+    sh:maxCount 1
+  ] ;
+  sh:property [
+    sh:path dcterms:created ;
+    sh:name "createdAt" ;
+    sh:datatype xsd:dateTime ;
+    sh:maxCount 1
+  ] ;
+  sh:property [
+    sh:path dcterms:modified ;
+    sh:name "updatedAt" ;
+    sh:datatype xsd:dateTime ;
+    sh:maxCount 1
+  ] .
+
+shape:RecipeStep
+  a sh:NodeShape ;
+  sh:name "RecipeStep" ;
+  sh:property [
+    sh:path rdf:type ;
+    sh:hasValue schema:HowToStep
+  ] ;
+  sh:property [
+    sh:path schema:text ;
+    sh:name "text" ;
+    sh:datatype xsd:string ;
+    sh:pattern "[^ \\n\\r\\t]" ;
+    sh:minCount 1 ;
+    sh:maxCount 1
+  ] ;
+  sh:property [
+    sh:path schema:position ;
+    sh:name "position" ;
+    sh:datatype xsd:integer ;
+    sh:minCount 1 ;
+    sh:maxCount 1
+  ] .

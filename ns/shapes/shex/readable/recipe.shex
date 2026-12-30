@@ -1,0 +1,26 @@
+# Made by shapes/build.mjs in https://github.com/pondersource/data-modules. Do not edit.
+PREFIX crdt: <https://vocab.noeldemartin.com/crdt/>
+PREFIX crdt-old: <http://soukai-solid.com/crdt/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX shape: <https://pondersource.com/ns/shapes/shex/readable/recipe.shex#>
+
+shape:ReadableRecipe EXTRA a {
+  a [ schema:Recipe ] + ;
+  schema:name LITERAL + // rdfs:label "title" ;
+  schema:description LITERAL * // rdfs:label "description" ;
+  schema:recipeIngredient LITERAL * // rdfs:label "ingredients" ;
+  schema:recipeInstructions . * // rdfs:label "instructions" ;
+  schema:recipeYield LITERAL * // rdfs:label "yield" ;
+  schema:prepTime LITERAL * // rdfs:label "prepTime" ;
+  schema:cookTime LITERAL * // rdfs:label "cookTime" ;
+  schema:totalTime LITERAL * // rdfs:label "totalTime" ;
+  schema:image . * // rdfs:label "image" ;
+  dcterms:created LITERAL * // rdfs:label "createdAt" ;
+  crdt:createdAt LITERAL * // rdfs:label "createdAt" ;
+  crdt-old:createdAt LITERAL * // rdfs:label "createdAt" ;
+  dcterms:modified LITERAL * // rdfs:label "updatedAt" ;
+  crdt:updatedAt LITERAL * // rdfs:label "updatedAt" ;
+  crdt-old:updatedAt LITERAL * // rdfs:label "updatedAt"
+}

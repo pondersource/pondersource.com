@@ -1,0 +1,161 @@
+# Made by shapes/build.mjs in https://github.com/pondersource/data-modules. Do not edit.
+@prefix cal: <https://pondersource.com/ns/calendar/> .
+@prefix ical: <http://www.w3.org/2002/12/cal/ical#> .
+@prefix schema: <https://schema.org/> .
+@prefix schema-http: <http://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://pondersource.com/ns/shapes/shacl/readable/event.ttl#> .
+
+shape:ReadableEvent
+  a sh:NodeShape ;
+  sh:name "ReadableEvent" ;
+  sh:targetClass ical:Vevent ;
+  sh:targetClass schema:Event ;
+  sh:targetClass schema-http:Event ;
+  sh:or ( [ sh:class ical:Vevent ] [ sh:class schema:Event ] [ sh:class schema-http:Event ] ) ;
+  sh:property [
+    sh:path ical:uid ;
+    sh:name "uid" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path schema:identifier ;
+    sh:name "uid" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path schema-http:identifier ;
+    sh:name "uid" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path ical:summary ;
+    sh:name "title" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path schema:name ;
+    sh:name "title" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path schema-http:name ;
+    sh:name "title" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path ical:description ;
+    sh:name "description" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path schema:description ;
+    sh:name "description" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path schema-http:description ;
+    sh:name "description" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path ical:location ;
+    sh:name "location" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path schema:location ;
+    sh:name "location" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path schema-http:location ;
+    sh:name "location" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path ical:duration ;
+    sh:name "duration" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path schema:duration ;
+    sh:name "duration" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path schema-http:duration ;
+    sh:name "duration" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path ical:dtstart ;
+    sh:name "start" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path schema:startDate ;
+    sh:name "start" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path schema-http:startDate ;
+    sh:name "start" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path ical:dtend ;
+    sh:name "end" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path schema:endDate ;
+    sh:name "end" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path schema-http:endDate ;
+    sh:name "end" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path ical:recurrenceId ;
+    sh:name "recurrenceId" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path cal:recurrenceId ;
+    sh:name "recurrenceId" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path cal:startTimezone ;
+    sh:name "startTimezone" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path cal:endTimezone ;
+    sh:name "endTimezone" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path cal:recurrenceIdTimezone ;
+    sh:name "recurrenceIdTimezone" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path ical:rrule ;
+    sh:name "rules" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path cal:recurrence ;
+    sh:name "recurrence" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path cal:sources ;
+    sh:name "sources" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:or ( [ sh:property [ sh:path ical:dtstart ; sh:minCount 1 ] ] [ sh:property [ sh:path schema:startDate ; sh:minCount 1 ] ] [ sh:property [ sh:path schema-http:startDate ; sh:minCount 1 ] ] ) .

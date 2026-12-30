@@ -1,0 +1,25 @@
+# Made by shapes/build.mjs in https://github.com/pondersource/data-modules. Do not edit.
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX shape: <https://pondersource.com/ns/shapes/shex/movie.shex#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+shape:Movie EXTRA a {
+  a [ schema:Movie ] ;
+  schema:name xsd:string /[^ \n\r\t]/ // rdfs:label "name" ;
+  schema:description xsd:string ? // rdfs:label "description" ;
+  schema:datePublished xsd:dateTime ? // rdfs:label "published" ;
+  schema:image IRI ? // rdfs:label "image" ;
+  schema:sameAs IRI * // rdfs:label "sameAs" ;
+  dcterms:created xsd:dateTime ? // rdfs:label "createdAt" ;
+  dcterms:modified xsd:dateTime ? // rdfs:label "updatedAt"
+}
+
+shape:WatchAction EXTRA a {
+  a [ schema:WatchAction ] ;
+  schema:object IRI // rdfs:label "of" ;
+  schema:endTime xsd:dateTime ? // rdfs:label "endTime" ;
+  schema:startTime xsd:dateTime ? // rdfs:label "startTime" ;
+  dcterms:created xsd:dateTime ? // rdfs:label "createdAt"
+}

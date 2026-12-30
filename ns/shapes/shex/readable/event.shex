@@ -1,0 +1,40 @@
+# Made by shapes/build.mjs in https://github.com/pondersource/data-modules. Do not edit.
+PREFIX cal: <https://pondersource.com/ns/calendar/>
+PREFIX ical: <http://www.w3.org/2002/12/cal/ical#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX schema-http: <http://schema.org/>
+PREFIX shape: <https://pondersource.com/ns/shapes/shex/readable/event.shex#>
+
+shape:ReadableEvent EXTRA a {
+  a [ ical:Vevent schema:Event schema-http:Event ] + ;
+  ical:uid LITERAL * // rdfs:label "uid" ;
+  schema:identifier LITERAL * // rdfs:label "uid" ;
+  schema-http:identifier LITERAL * // rdfs:label "uid" ;
+  ical:summary LITERAL * // rdfs:label "title" ;
+  schema:name LITERAL * // rdfs:label "title" ;
+  schema-http:name LITERAL * // rdfs:label "title" ;
+  ical:description LITERAL * // rdfs:label "description" ;
+  schema:description LITERAL * // rdfs:label "description" ;
+  schema-http:description LITERAL * // rdfs:label "description" ;
+  ical:location LITERAL * // rdfs:label "location" ;
+  schema:location LITERAL * // rdfs:label "location" ;
+  schema-http:location LITERAL * // rdfs:label "location" ;
+  ical:duration LITERAL * // rdfs:label "duration" ;
+  schema:duration LITERAL * // rdfs:label "duration" ;
+  schema-http:duration LITERAL * // rdfs:label "duration" ;
+  ical:dtstart LITERAL * // rdfs:label "start" ;
+  schema:startDate LITERAL * // rdfs:label "start" ;
+  schema-http:startDate LITERAL * // rdfs:label "start" ;
+  ical:dtend LITERAL * // rdfs:label "end" ;
+  schema:endDate LITERAL * // rdfs:label "end" ;
+  schema-http:endDate LITERAL * // rdfs:label "end" ;
+  ical:recurrenceId LITERAL * // rdfs:label "recurrenceId" ;
+  cal:recurrenceId LITERAL * // rdfs:label "recurrenceId" ;
+  cal:startTimezone LITERAL * // rdfs:label "startTimezone" ;
+  cal:endTimezone LITERAL * // rdfs:label "endTimezone" ;
+  cal:recurrenceIdTimezone LITERAL * // rdfs:label "recurrenceIdTimezone" ;
+  ical:rrule LITERAL * // rdfs:label "rules" ;
+  cal:recurrence LITERAL * // rdfs:label "recurrence" ;
+  cal:sources LITERAL * // rdfs:label "sources"
+} AND ({ ical:dtstart . + } OR { schema:startDate . + } OR { schema-http:startDate . + })

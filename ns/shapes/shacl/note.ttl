@@ -1,0 +1,45 @@
+# Made by shapes/build.mjs in https://github.com/pondersource/data-modules. Do not edit.
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix schema-http: <http://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://pondersource.com/ns/shapes/shacl/note.ttl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:Note
+  a sh:NodeShape ;
+  sh:name "Note" ;
+  sh:property [
+    sh:path rdf:type ;
+    sh:hasValue schema-http:TextDigitalDocument
+  ] ;
+  sh:property [
+    sh:path schema-http:text ;
+    sh:name "content" ;
+    sh:datatype xsd:string ;
+    sh:minCount 1 ;
+    sh:maxCount 1
+  ] ;
+  sh:property [
+    sh:path schema-http:headline ;
+    sh:name "title" ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1
+  ] ;
+  sh:property [
+    sh:path schema-http:encodingFormat ;
+    sh:name "mimeType" ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1
+  ] ;
+  sh:property [
+    sh:path schema-http:dateCreated ;
+    sh:name "created" ;
+    sh:datatype xsd:dateTime ;
+    sh:maxCount 1
+  ] ;
+  sh:property [
+    sh:path schema-http:dateModified ;
+    sh:name "lastEdited" ;
+    sh:datatype xsd:dateTime ;
+    sh:maxCount 1
+  ] .

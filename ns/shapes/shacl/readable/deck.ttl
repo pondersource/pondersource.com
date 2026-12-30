@@ -1,0 +1,51 @@
+# Made by shapes/build.mjs in https://github.com/pondersource/data-modules. Do not edit.
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://pondersource.com/ns/shapes/shacl/readable/deck.ttl#> .
+@prefix sm: <https://solid-memo.com/ns/vocab/v1.ttl#> .
+
+shape:ReadableDeck
+  a sh:NodeShape ;
+  sh:name "ReadableDeck" ;
+  rdfs:seeAlso <https://solid-memo.com/ns/shapes/deck/v6.ttl#inPod> ;
+  sh:targetClass sm:Deck ;
+  sh:class sm:Deck ;
+  sh:property [
+    sh:path dcterms:title ;
+    sh:name "title" ;
+    sh:nodeKind sh:Literal ;
+    sh:minCount 1
+  ] ;
+  sh:property [
+    sh:path dcterms:description ;
+    sh:name "description" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path sm:studyDirection ;
+    sh:name "studyDirection"
+  ] ;
+  sh:property [
+    sh:path dcterms:created ;
+    sh:name "createdAt" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path dcterms:modified ;
+    sh:name "updatedAt" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path sm:formatVersion ;
+    sh:name "formatVersion" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path sm:cardsDocument ;
+    sh:name "cards"
+  ] ;
+  sh:property [
+    sh:path sm:reviewsDocument ;
+    sh:name "reviews"
+  ] .

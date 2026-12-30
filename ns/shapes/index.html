@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shapes for the data modules - Ponder Source</title>
+<style>body{font:1rem/1.5 system-ui,sans-serif;max-width:45rem;margin:2rem auto;padding:0 1rem}td,th{padding:.2rem .8rem .2rem 0;text-align:left;font-weight:normal}</style>
+</head>
+<body>
+<h1>Shapes for the data modules</h1>
+<p>What the Ponder Source data modules write and read, in SHACL and ShEx, with shape trees for Solid Application Interoperability.
+How to use them is in <a href="https://github.com/pondersource/data-modules/tree/main/shapes">pondersource/data-modules</a>.</p>
+<table>
+<thead><tr><th scope="col">Type</th><th scope="col">SHACL</th><th scope="col">ShEx</th><th scope="col">Readable, SHACL</th><th scope="col">Readable, ShEx</th></tr></thead>
+<tbody>
+<tr><th scope="row">address-book</th><td><a href="shacl/address-book.ttl">ttl</a></td><td><a href="shex/address-book.shex">shex</a></td><td><a href="shacl/readable/address-book.ttl">ttl</a></td><td><a href="shex/readable/address-book.shex">shex</a></td></tr>
+<tr><th scope="row">bookmark</th><td><a href="shacl/bookmark.ttl">ttl</a></td><td><a href="shex/bookmark.shex">shex</a></td><td><a href="shacl/readable/bookmark.ttl">ttl</a></td><td><a href="shex/readable/bookmark.shex">shex</a></td></tr>
+<tr><th scope="row">card</th><td></td><td><a href="shex/card.shex">shex</a></td><td><a href="shacl/readable/card.ttl">ttl</a></td><td><a href="shex/readable/card.shex">shex</a></td></tr>
+<tr><th scope="row">chat-message</th><td><a href="shacl/chat-message.ttl">ttl</a></td><td><a href="shex/chat-message.shex">shex</a></td><td><a href="shacl/readable/chat-message.ttl">ttl</a></td><td><a href="shex/readable/chat-message.shex">shex</a></td></tr>
+<tr><th scope="row">chat</th><td><a href="shacl/chat.ttl">ttl</a></td><td><a href="shex/chat.shex">shex</a></td><td><a href="shacl/readable/chat.ttl">ttl</a></td><td><a href="shex/readable/chat.shex">shex</a></td></tr>
+<tr><th scope="row">contact-group</th><td><a href="shacl/contact-group.ttl">ttl</a></td><td><a href="shex/contact-group.shex">shex</a></td><td><a href="shacl/readable/contact-group.ttl">ttl</a></td><td><a href="shex/readable/contact-group.shex">shex</a></td></tr>
+<tr><th scope="row">contact</th><td><a href="shacl/contact.ttl">ttl</a></td><td><a href="shex/contact.shex">shex</a></td><td><a href="shacl/readable/contact.ttl">ttl</a></td><td><a href="shex/readable/contact.shex">shex</a></td></tr>
+<tr><th scope="row">deck</th><td></td><td><a href="shex/deck.shex">shex</a></td><td><a href="shacl/readable/deck.ttl">ttl</a></td><td><a href="shex/readable/deck.shex">shex</a></td></tr>
+<tr><th scope="row">event</th><td><a href="shacl/event.ttl">ttl</a></td><td><a href="shex/event.shex">shex</a></td><td><a href="shacl/readable/event.ttl">ttl</a></td><td><a href="shex/readable/event.shex">shex</a></td></tr>
+<tr><th scope="row">issue</th><td><a href="shacl/issue.ttl">ttl</a></td><td><a href="shex/issue.shex">shex</a></td><td></td><td></td></tr>
+<tr><th scope="row">movie</th><td><a href="shacl/movie.ttl">ttl</a></td><td><a href="shex/movie.shex">shex</a></td><td><a href="shacl/readable/movie.ttl">ttl</a></td><td><a href="shex/readable/movie.shex">shex</a></td></tr>
+<tr><th scope="row">note</th><td><a href="shacl/note.ttl">ttl</a></td><td><a href="shex/note.shex">shex</a></td><td><a href="shacl/readable/note.ttl">ttl</a></td><td><a href="shex/readable/note.shex">shex</a></td></tr>
+<tr><th scope="row">profile</th><td><a href="shacl/profile.ttl">ttl</a></td><td><a href="shex/profile.shex">shex</a></td><td></td><td></td></tr>
+<tr><th scope="row">recipe</th><td><a href="shacl/recipe.ttl">ttl</a></td><td><a href="shex/recipe.shex">shex</a></td><td><a href="shacl/readable/recipe.ttl">ttl</a></td><td><a href="shex/readable/recipe.shex">shex</a></td></tr>
+<tr><th scope="row">task-column</th><td><a href="shacl/task-column.ttl">ttl</a></td><td><a href="shex/task-column.shex">shex</a></td><td></td><td></td></tr>
+<tr><th scope="row">task</th><td><a href="shacl/task.ttl">ttl</a></td><td><a href="shex/task.shex">shex</a></td><td><a href="shacl/readable/task.ttl">ttl</a></td><td><a href="shex/readable/task.shex">shex</a></td></tr>
+<tr><th scope="row">tracker</th><td><a href="shacl/tracker.ttl">ttl</a></td><td><a href="shex/tracker.shex">shex</a></td><td></td><td></td></tr>
+</tbody>
+</table>
+<h2>Shape trees</h2>
+<ul>
+<li><a href="trees/Bookmark.jsonld">Bookmark</a></li>
+<li><a href="trees/Chat.jsonld">Chat</a></li>
+<li><a href="trees/ChatMessage.jsonld">ChatMessage</a></li>
+<li><a href="trees/Contact.jsonld">Contact</a></li>
+<li><a href="trees/ContactGroup.jsonld">ContactGroup</a></li>
+<li><a href="trees/Deck.jsonld">Deck</a></li>
+<li><a href="trees/DeckCards.jsonld">DeckCards</a></li>
+<li><a href="trees/DeckReviews.jsonld">DeckReviews</a></li>
+<li><a href="trees/Event.jsonld">Event</a></li>
+<li><a href="trees/Movie.jsonld">Movie</a></li>
+<li><a href="trees/Note.jsonld">Note</a></li>
+<li><a href="trees/Recipe.jsonld">Recipe</a></li>
+<li><a href="trees/Task.jsonld">Task</a></li>
+<li><a href="trees/TaskColumn.jsonld">TaskColumn</a></li>
+<li><a href="trees/Tracker.jsonld">Tracker</a></li>
+<li><a href="trees/TrackerIssues.jsonld">TrackerIssues</a></li>
+</ul>
+</body>
+</html>

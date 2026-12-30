@@ -1,0 +1,21 @@
+# Made by shapes/build.mjs in https://github.com/pondersource/data-modules. Do not edit.
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX shape: <https://pondersource.com/ns/shapes/shex/deck.shex#>
+PREFIX sm: <https://solid-memo.com/ns/vocab/v1.ttl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+shape:Deck EXTRA a {
+  a [ sm:Deck ] ;
+  a [ dcat:Dataset ] ;
+  dcterms:title rdf:langString + // rdfs:label "title" ;
+  dcterms:description rdf:langString + // rdfs:label "description" ;
+  sm:studyDirection [ sm:frontToBack sm:backToFront sm:bidirectional ] // rdfs:label "studyDirection" ;
+  dcterms:created xsd:dateTime ? // rdfs:label "createdAt" ;
+  dcterms:modified xsd:dateTime ? // rdfs:label "updatedAt" ;
+  sm:formatVersion xsd:integer MININCLUSIVE 6 MAXINCLUSIVE 6 // rdfs:label "formatVersion" ;
+  sm:cardsDocument IRI // rdfs:label "cards" ;
+  sm:reviewsDocument IRI // rdfs:label "reviews"
+}

@@ -1,0 +1,25 @@
+# Made by shapes/build.mjs in https://github.com/pondersource/data-modules. Do not edit.
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://pondersource.com/ns/shapes/shacl/readable/address-book.ttl#> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+
+shape:ReadableAddressBook
+  a sh:NodeShape ;
+  sh:name "ReadableAddressBook" ;
+  sh:targetClass vcard:AddressBook ;
+  sh:class vcard:AddressBook ;
+  sh:property [
+    sh:path dc:title ;
+    sh:name "title" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path vcard:nameEmailIndex ;
+    sh:name "people" ;
+    sh:minCount 1
+  ] ;
+  sh:property [
+    sh:path vcard:groupIndex ;
+    sh:name "groups"
+  ] .

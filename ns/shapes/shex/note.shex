@@ -1,0 +1,14 @@
+# Made by shapes/build.mjs in https://github.com/pondersource/data-modules. Do not edit.
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema-http: <http://schema.org/>
+PREFIX shape: <https://pondersource.com/ns/shapes/shex/note.shex#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+shape:Note EXTRA a {
+  a [ schema-http:TextDigitalDocument ] ;
+  schema-http:text xsd:string // rdfs:label "content" ;
+  schema-http:headline xsd:string ? // rdfs:label "title" ;
+  schema-http:encodingFormat xsd:string ? // rdfs:label "mimeType" ;
+  schema-http:dateCreated xsd:dateTime ? // rdfs:label "created" ;
+  schema-http:dateModified xsd:dateTime ? // rdfs:label "lastEdited"
+}

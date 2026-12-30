@@ -1,0 +1,12 @@
+# Made by shapes/build.mjs in https://github.com/pondersource/data-modules. Do not edit.
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX shape: <https://pondersource.com/ns/shapes/shex/readable/address-book.shex#>
+PREFIX vcard: <http://www.w3.org/2006/vcard/ns#>
+
+shape:ReadableAddressBook EXTRA a {
+  a [ vcard:AddressBook ] + ;
+  dc:title LITERAL * // rdfs:label "title" ;
+  vcard:nameEmailIndex . + // rdfs:label "people" ;
+  vcard:groupIndex . * // rdfs:label "groups"
+}

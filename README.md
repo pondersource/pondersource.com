@@ -229,3 +229,9 @@ disposable test server running on localhost:3000, set
 `LAUNCHER_TEST_URL=https://pondersource.com` when running
 `node --test tests/launcher-solid.test.cjs`. The test grants local network access
 only to that app origin so it can reach the disposable Solid server.
+
+## Shapes and shape trees
+
+`/ns/shapes/` has the SHACL and ShEx shapes and the shape trees of the data modules. They are made in
+[pondersource/data-modules](https://github.com/pondersource/data-modules/tree/main/shapes); its README says how to copy them here.
+Data in people's Pods refers to these addresses, so do not move or remove them.

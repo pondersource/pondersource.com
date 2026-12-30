@@ -1,0 +1,81 @@
+# Made by shapes/build.mjs in https://github.com/pondersource/data-modules. Do not edit.
+@prefix schema: <https://schema.org/> .
+@prefix schema-http: <http://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://pondersource.com/ns/shapes/shacl/readable/note.ttl#> .
+
+shape:ReadableNote
+  a sh:NodeShape ;
+  sh:name "ReadableNote" ;
+  sh:or ( [ sh:class schema-http:TextDigitalDocument ] [ sh:class schema:TextDigitalDocument ] [ sh:class schema-http:TextDocument ] [ sh:class schema:TextDocument ] ) ;
+  sh:property [
+    sh:path schema-http:text ;
+    sh:name "content" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path schema:text ;
+    sh:name "content" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path schema-http:headline ;
+    sh:name "title" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path schema:headline ;
+    sh:name "title" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path schema-http:name ;
+    sh:name "title" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path schema:name ;
+    sh:name "title" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path schema-http:encodingFormat ;
+    sh:name "mimeType" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path schema:encodingFormat ;
+    sh:name "mimeType" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path schema-http:dateCreated ;
+    sh:name "created" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path schema:dateCreated ;
+    sh:name "created" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path schema-http:dateModified ;
+    sh:name "lastEdited" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path schema:dateModified ;
+    sh:name "lastEdited" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path schema-http:datePublished ;
+    sh:name "lastEdited" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path schema:datePublished ;
+    sh:name "lastEdited" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:or ( [ sh:property [ sh:path schema-http:text ; sh:minCount 1 ] ] [ sh:property [ sh:path schema:text ; sh:minCount 1 ] ] ) .

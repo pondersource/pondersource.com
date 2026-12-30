@@ -1,0 +1,11 @@
+# Made by shapes/build.mjs in https://github.com/pondersource/data-modules. Do not edit.
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX shape: <https://pondersource.com/ns/shapes/shex/contact-group.shex#>
+PREFIX vcard: <http://www.w3.org/2006/vcard/ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+shape:ContactGroup EXTRA a {
+  a [ vcard:Group ] ;
+  vcard:fn xsd:string // rdfs:label "name" ;
+  vcard:hasMember IRI * // rdfs:label "members"
+}

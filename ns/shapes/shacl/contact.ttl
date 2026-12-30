@@ -1,0 +1,95 @@
+# Made by shapes/build.mjs in https://github.com/pondersource/data-modules. Do not edit.
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://pondersource.com/ns/shapes/shacl/contact.ttl#> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:Contact
+  a sh:NodeShape ;
+  sh:name "Contact" ;
+  sh:property [
+    sh:path rdf:type ;
+    sh:hasValue vcard:Individual
+  ] ;
+  sh:property [
+    sh:path vcard:fn ;
+    sh:name "name" ;
+    sh:datatype xsd:string ;
+    sh:pattern "[^ \\n\\r\\t]" ;
+    sh:minCount 1 ;
+    sh:maxCount 1
+  ] ;
+  sh:property [
+    sh:path vcard:hasEmail ;
+    sh:name "emails" ;
+    sh:node shape:EmailAddress
+  ] ;
+  sh:property [
+    sh:path vcard:hasTelephone ;
+    sh:name "phoneNumbers" ;
+    sh:node shape:PhoneNumber
+  ] ;
+  sh:property [
+    sh:path vcard:url ;
+    sh:name "webIds" ;
+    sh:node shape:WebId
+  ] ;
+  sh:property [
+    sh:path vcard:organization-name ;
+    sh:name "organization" ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1
+  ] ;
+  sh:property [
+    sh:path vcard:role ;
+    sh:name "role" ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1
+  ] ;
+  sh:property [
+    sh:path vcard:note ;
+    sh:name "note" ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1
+  ] .
+
+shape:EmailAddress
+  a sh:NodeShape ;
+  sh:name "EmailAddress" ;
+  sh:property [
+    sh:path vcard:value ;
+    sh:name "value" ;
+    sh:nodeKind sh:IRI ;
+    sh:pattern "^mailto:" ;
+    sh:minCount 1 ;
+    sh:maxCount 1
+  ] .
+
+shape:PhoneNumber
+  a sh:NodeShape ;
+  sh:name "PhoneNumber" ;
+  sh:property [
+    sh:path vcard:value ;
+    sh:name "value" ;
+    sh:nodeKind sh:IRI ;
+    sh:pattern "^tel:" ;
+    sh:minCount 1 ;
+    sh:maxCount 1
+  ] .
+
+shape:WebId
+  a sh:NodeShape ;
+  sh:name "WebId" ;
+  sh:property [
+    sh:path rdf:type ;
+    sh:hasValue vcard:WebID
+  ] ;
+  sh:property [
+    sh:path vcard:value ;
+    sh:name "value" ;
+    sh:datatype xsd:string ;
+    sh:pattern "[^ \\n\\r\\t]" ;
+    sh:minCount 1 ;
+    sh:maxCount 1
+  ] .

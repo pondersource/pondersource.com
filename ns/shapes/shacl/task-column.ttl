@@ -1,0 +1,85 @@
+# Made by shapes/build.mjs in https://github.com/pondersource/data-modules. Do not edit.
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ical: <http://www.w3.org/2002/12/cal/ical#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://pondersource.com/ns/shapes/shacl/task-column.ttl#> .
+@prefix wf: <http://www.w3.org/2005/01/wf/flow#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:TaskColumn
+  a sh:NodeShape ;
+  sh:name "TaskColumn" ;
+  sh:property [
+    sh:path rdf:type ;
+    sh:hasValue wf:Tracker
+  ] ;
+  sh:property [
+    sh:path dcterms:title ;
+    sh:name "title" ;
+    sh:datatype xsd:string ;
+    sh:minCount 1 ;
+    sh:maxCount 1
+  ] ;
+  sh:property [
+    sh:path dcterms:created ;
+    sh:name "created" ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1
+  ] ;
+  sh:property [
+    sh:path wf:initialState ;
+    sh:name "initialState" ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1
+  ] ;
+  sh:property [
+    sh:path wf:issue ;
+    sh:name "cards" ;
+    sh:node shape:TaskCard
+  ] .
+
+shape:TaskCard
+  a sh:NodeShape ;
+  sh:name "TaskCard" ;
+  sh:property [
+    sh:path rdf:type ;
+    sh:hasValue ical:Vtodo
+  ] ;
+  sh:property [
+    sh:path ical:summary ;
+    sh:name "title" ;
+    sh:datatype xsd:string ;
+    sh:minCount 1 ;
+    sh:maxCount 1
+  ] ;
+  sh:property [
+    sh:path ical:description ;
+    sh:name "description" ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1
+  ] ;
+  sh:property [
+    sh:path ical:status ;
+    sh:name "status" ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1
+  ] ;
+  sh:property [
+    sh:path ical:due ;
+    sh:name "dueDate" ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1
+  ] ;
+  sh:property [
+    sh:path dcterms:created ;
+    sh:name "created" ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1
+  ] ;
+  sh:property [
+    sh:path ical:lastModified ;
+    sh:name "modified" ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1
+  ] .

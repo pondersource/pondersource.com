@@ -1,0 +1,15 @@
+# Made by shapes/build.mjs in https://github.com/pondersource/data-modules. Do not edit.
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX shape: <https://pondersource.com/ns/shapes/shex/issue.shex#>
+PREFIX wf: <http://www.w3.org/2005/01/wf/flow#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+shape:Issue {
+  dc:title xsd:string // rdfs:label "title" ;
+  wf:description xsd:string ? // rdfs:label "description" ;
+  dcterms:created xsd:dateTime // rdfs:label "created" ;
+  wf:tracker IRI // rdfs:label "tracker" ;
+  wf:message IRI * // rdfs:label "comments"
+}

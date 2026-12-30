@@ -1,0 +1,13 @@
+# Made by shapes/build.mjs in https://github.com/pondersource/data-modules. Do not edit.
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX shape: <https://pondersource.com/ns/shapes/shex/address-book.shex#>
+PREFIX vcard: <http://www.w3.org/2006/vcard/ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+shape:AddressBook EXTRA a {
+  a [ vcard:AddressBook ] ;
+  dc:title xsd:string // rdfs:label "title" ;
+  vcard:nameEmailIndex IRI // rdfs:label "people" ;
+  vcard:groupIndex IRI // rdfs:label "groups"
+}

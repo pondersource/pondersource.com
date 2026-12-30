@@ -1,0 +1,10 @@
+# Made by shapes/build.mjs in https://github.com/pondersource/data-modules. Do not edit.
+@prefix st: <http://www.w3.org/ns/shapetrees#>.
+@prefix skos: <http://www.w3.org/2004/02/skos/core#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+
+<https://pondersource.com/ns/shapes/trees/DeckReviews.jsonld> a st:ShapeTree;
+    st:expectsType st:Resource.
+<https://pondersource.com/ns/shapes/trees/desc-en.jsonld#DeckReviews> st:inDescriptionSet <https://pondersource.com/ns/shapes/trees/desc-en.jsonld>;
+    st:describes <https://pondersource.com/ns/shapes/trees/DeckReviews.jsonld>.
+<https://pondersource.com/ns/shapes/trees/desc-en.jsonld> st:usesLanguage "en"^^xsd:language.

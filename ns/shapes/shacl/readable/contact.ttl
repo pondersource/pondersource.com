@@ -1,0 +1,43 @@
+# Made by shapes/build.mjs in https://github.com/pondersource/data-modules. Do not edit.
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://pondersource.com/ns/shapes/shacl/readable/contact.ttl#> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+
+shape:ReadableContact
+  a sh:NodeShape ;
+  sh:name "ReadableContact" ;
+  sh:targetClass vcard:Individual ;
+  sh:class vcard:Individual ;
+  sh:property [
+    sh:path vcard:fn ;
+    sh:name "name" ;
+    sh:nodeKind sh:Literal ;
+    sh:minCount 1
+  ] ;
+  sh:property [
+    sh:path vcard:hasEmail ;
+    sh:name "emails"
+  ] ;
+  sh:property [
+    sh:path vcard:hasTelephone ;
+    sh:name "phoneNumbers"
+  ] ;
+  sh:property [
+    sh:path vcard:url ;
+    sh:name "webIds"
+  ] ;
+  sh:property [
+    sh:path vcard:organization-name ;
+    sh:name "organization" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path vcard:role ;
+    sh:name "role" ;
+    sh:nodeKind sh:Literal
+  ] ;
+  sh:property [
+    sh:path vcard:note ;
+    sh:name "note" ;
+    sh:nodeKind sh:Literal
+  ] .

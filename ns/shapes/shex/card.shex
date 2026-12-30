@@ -1,0 +1,32 @@
+# Made by shapes/build.mjs in https://github.com/pondersource/data-modules. Do not edit.
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX shape: <https://pondersource.com/ns/shapes/shex/card.shex#>
+PREFIX sm: <https://solid-memo.com/ns/vocab/v1.ttl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+shape:Card EXTRA a {
+  a [ sm:Card ] ;
+  sm:frontNote rdf:langString * // rdfs:label "frontNote" ;
+  sm:backNote rdf:langString * // rdfs:label "backNote" ;
+  sm:frontLabel rdf:langString * // rdfs:label "frontLabel" ;
+  sm:backLabel rdf:langString * // rdfs:label "backLabel" ;
+  sm:textFormat [ sm:plainText sm:markdown ] ? // rdfs:label "textFormat" ;
+  owl:deprecated xsd:boolean ? // rdfs:label "retired" ;
+  dcterms:created xsd:dateTime ? // rdfs:label "createdAt" ;
+  sm:formatVersion xsd:integer MININCLUSIVE 7 MAXINCLUSIVE 7 // rdfs:label "formatVersion" ;
+  (
+    sm:front (xsd:string OR rdf:langString) + // rdfs:label "front" ;
+    sm:frontImage IRI ? // rdfs:label "frontImage"
+  |
+    sm:frontImage IRI // rdfs:label "frontImage"
+  ) ;
+  (
+    sm:back (xsd:string OR rdf:langString) + // rdfs:label "back" ;
+    sm:backImage IRI ? // rdfs:label "backImage"
+  |
+    sm:backImage IRI // rdfs:label "backImage"
+  )
+}

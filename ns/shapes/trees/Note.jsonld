@@ -1,0 +1,45 @@
+[
+  {
+    "@id": "https://pondersource.com/ns/shapes/trees/Note.jsonld",
+    "@type": [
+      "http://www.w3.org/ns/shapetrees#ShapeTree"
+    ],
+    "http://www.w3.org/ns/shapetrees#expectsType": [
+      {
+        "@id": "http://www.w3.org/ns/shapetrees#Resource"
+      }
+    ],
+    "http://www.w3.org/ns/shapetrees#shape": [
+      {
+        "@id": "https://pondersource.com/ns/shapes/shex/note.shex#Note"
+      }
+    ],
+    "http://www.w3.org/ns/shapetrees#describesInstance": [
+      {
+        "@id": "http://schema.org/headline"
+      }
+    ]
+  },
+  {
+    "@id": "https://pondersource.com/ns/shapes/trees/desc-en.jsonld#Note",
+    "http://www.w3.org/ns/shapetrees#inDescriptionSet": [
+      {
+        "@id": "https://pondersource.com/ns/shapes/trees/desc-en.jsonld"
+      }
+    ],
+    "http://www.w3.org/ns/shapetrees#describes": [
+      {
+        "@id": "https://pondersource.com/ns/shapes/trees/Note.jsonld"
+      }
+    ]
+  },
+  {
+    "@id": "https://pondersource.com/ns/shapes/trees/desc-en.jsonld",
+    "http://www.w3.org/ns/shapetrees#usesLanguage": [
+      {
+        "@value": "en",
+        "@type": "http://www.w3.org/2001/XMLSchema#language"
+      }
+    ]
+  }
+]
