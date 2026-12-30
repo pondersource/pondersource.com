@@ -31,3 +31,7 @@ noscript p { text-align: center; }
 #atomic-connect-form label { display: grid; gap: .25rem; }
 #atomic-connect-form input { padding: .5rem; }
 #atomic-approval { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .75rem; }
+
+.rs-box-lws[aria-hidden="true"] #lws-discovery-tools {
+  display: none;
+}

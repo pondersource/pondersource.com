@@ -314,16 +314,19 @@
         </div>
         <button class="btn btn-secondary" id="atomic-connect-cancel" type="button">Close</button>
       </dialog>
-      <form id="lws-discovery-form">
-        <label class="rs-login-label" for="lws-address">Find your LWS storage</label>
-        <div class="rs-login-row">
-          <input id="lws-address" type="url" required placeholder="https://your-lws-server.example/storage/" aria-describedby="lws-discovery-help">
-          <button id="lws-discover-btn" type="submit">Find LWS storage</button>
-        </div>
-        <p id="lws-discovery-help">Enter an LWS storage URL or a resource URL from your storage.</p>
-      </form>
-      <p id="lws-discovery-status" role="status"></p>
-      <dl id="lws-discovery-result" style="overflow-wrap: anywhere"></dl>
+      <details id="lws-discovery-tools" hidden>
+        <summary>LWS discovery tools</summary>
+        <form id="lws-discovery-form">
+          <label class="rs-login-label" for="lws-address">Find your LWS storage</label>
+          <div class="rs-login-row">
+            <input id="lws-address" type="url" required placeholder="https://your-lws-server.example/storage/" aria-describedby="lws-discovery-help">
+            <button id="lws-discover-btn" type="submit">Find LWS storage</button>
+          </div>
+          <p id="lws-discovery-help">Enter an LWS storage URL or a resource URL from your storage.</p>
+        </form>
+        <p id="lws-discovery-status" role="status"></p>
+        <dl id="lws-discovery-result" style="overflow-wrap: anywhere"></dl>
+      </details>
       <p class="rs-login-error" id="rs-login-error" role="alert" hidden></p>
       <p class="storage-status" id="storage-status" role="status">Opening your app library…</p>
       <button type="button" class="rs-link-btn" id="copy-device-apps" hidden>Copy this device’s apps to this account</button>
@@ -474,6 +477,86 @@
           <button type="button" class="btn btn-primary install-app" data-base-href="https://focus.pondersource.com" disabled>Install app</button>
           <a class="btn btn-secondary" href="https://github.com/pondersource/solid-focus" target="_blank" rel="noopener">Our fork</a>
           <a class="btn btn-tertiary" href="https://github.com/noeldemartin/solid-focus" target="_blank" rel="noopener">Upstream source</a>
+        </div>
+      </div>
+      <div class="app-card" data-app-id="poddit">
+        <img class="app-icon" src="assets/apps/poddit.svg" alt="Poddit icon">
+        <h3><a href="/apps/poddit/">Poddit</a></h3>
+        <p>Save bookmarks and find them back by searching. Keep them in a Solid Pod, another storage, or on your device.</p>
+        <div class="app-links">
+          <button type="button" class="btn btn-primary install-app" data-base-href="https://poddit.pondersource.com" disabled>Install app</button>
+          <a class="btn btn-secondary" href="https://github.com/pondersource/poddit" target="_blank" rel="noopener">Our fork</a>
+          <a class="btn btn-tertiary" href="https://gitlab.com/vincenttunru/poddit" target="_blank" rel="noopener">Upstream source</a>
+        </div>
+      </div>
+      <div class="app-card" data-app-id="penny">
+        <img class="app-icon" src="assets/apps/penny.svg" alt="Penny icon">
+        <h3><a href="/apps/penny/">Penny</a></h3>
+        <p>Look inside a Solid Pod: browse its folders, and view and edit the data in it.</p>
+        <div class="app-links">
+          <button type="button" class="btn btn-primary install-app" data-base-href="https://penny.pondersource.com" data-storage-handoff="none" disabled>Install app</button>
+          <a class="btn btn-secondary" href="https://github.com/pondersource/penny" target="_blank" rel="noopener">Our fork</a>
+          <a class="btn btn-tertiary" href="https://gitlab.com/vincenttunru/penny" target="_blank" rel="noopener">Upstream source</a>
+        </div>
+      </div>
+      <div class="app-card" data-app-id="contacts">
+        <img class="app-icon" src="assets/apps/contacts.svg" alt="Contacts icon">
+        <h3><a href="/apps/contacts/">Contacts</a></h3>
+        <p>A small address book. Import your contacts from a file or your phone, and keep them in your own storage.</p>
+        <div class="app-links">
+          <button type="button" class="btn btn-primary install-app" data-base-href="https://contacts.pondersource.com" disabled>Install app</button>
+          <a class="btn btn-secondary" href="https://github.com/pondersource/contacts" target="_blank" rel="noopener">Our fork</a>
+          <a class="btn btn-tertiary" href="https://github.com/solid-apps/contacts" target="_blank" rel="noopener">Upstream source</a>
+        </div>
+      </div>
+      <div class="app-card" data-app-id="calendar">
+        <img class="app-icon" src="assets/apps/calendar.svg" alt="Calendar icon">
+        <h3><a href="/apps/calendar/">Calendar</a></h3>
+        <p>A month calendar with your events in your own storage.</p>
+        <div class="app-links">
+          <button type="button" class="btn btn-primary install-app" data-base-href="https://calendar.pondersource.com" disabled>Install app</button>
+          <a class="btn btn-secondary" href="https://github.com/pondersource/calendar" target="_blank" rel="noopener">Our fork</a>
+          <a class="btn btn-tertiary" href="https://github.com/solid-apps/calendar" target="_blank" rel="noopener">Upstream source</a>
+        </div>
+      </div>
+      <div class="app-card" data-app-id="chess">
+        <img class="app-icon" src="assets/apps/chess.svg" alt="Chess icon">
+        <h3><a href="/apps/chess/">Chess</a></h3>
+        <p>Play chess against someone else without a chess site account. Send each other your moves as links.</p>
+        <div class="app-links">
+          <button type="button" class="btn btn-primary install-app" data-base-href="https://chess.pondersource.com" disabled>Install app</button>
+          <a class="btn btn-secondary" href="https://github.com/pondersource/chess" target="_blank" rel="noopener">Our fork</a>
+          <a class="btn btn-tertiary" href="https://github.com/solid-apps/chess" target="_blank" rel="noopener">Upstream source</a>
+        </div>
+      </div>
+      <div class="app-card" data-app-id="solid-chess">
+        <img class="app-icon" src="assets/apps/solid-chess.jpg" alt="Solid Chess icon">
+        <h3><a href="/apps/solid-chess/">Solid Chess</a></h3>
+        <p>Another chess board for games by link, with your games in your own storage.</p>
+        <div class="app-links">
+          <button type="button" class="btn btn-primary install-app" data-base-href="https://solid-chess.pondersource.com" disabled>Install app</button>
+          <a class="btn btn-secondary" href="https://github.com/pondersource/solid-chess" target="_blank" rel="noopener">Our fork</a>
+          <a class="btn btn-tertiary" href="https://github.com/pheyvaer/solid-chess" target="_blank" rel="noopener">Upstream source</a>
+        </div>
+      </div>
+      <div class="app-card" data-app-id="pack-me-up">
+        <img class="app-icon" src="assets/apps/pack-me-up.svg" alt="Pack Me Up icon">
+        <h3><a href="/apps/pack-me-up/">Pack Me Up</a></h3>
+        <p>Make packing lists that fit your trip, from questions you set up once.</p>
+        <div class="app-links">
+          <button type="button" class="btn btn-primary install-app" data-base-href="https://pack-me-up.pondersource.com" disabled>Install app</button>
+          <a class="btn btn-secondary" href="https://github.com/pondersource/pack-me-up" target="_blank" rel="noopener">Our fork</a>
+          <a class="btn btn-tertiary" href="https://github.com/timgent/pack-me-up" target="_blank" rel="noopener">Upstream source</a>
+        </div>
+      </div>
+      <div class="app-card" data-app-id="calories-tracker">
+        <img class="app-icon" src="assets/apps/calories-tracker.png" alt="Calories Tracker icon">
+        <h3><a href="/apps/calories-tracker/">Calories Tracker</a></h3>
+        <p>Log your meals and ingredients and see how many calories you ate.</p>
+        <div class="app-links">
+          <button type="button" class="btn btn-primary install-app" data-base-href="https://calories-tracker.pondersource.com" disabled>Install app</button>
+          <a class="btn btn-secondary" href="https://github.com/pondersource/calories-tracker" target="_blank" rel="noopener">Our fork</a>
+          <a class="btn btn-tertiary" href="https://github.com/NoelDeMartin/calories-tracker" target="_blank" rel="noopener">Upstream source</a>
         </div>
       </div>
     </div>

@@ -147,7 +147,7 @@ launch links do not carry a remoteStorage account hint.
 
 ## LWS discovery
 
-Enter a storage or resource URL under **Find your LWS storage**. The launcher
+Choose **LWS** in the storage picker and open **LWS discovery tools**. Enter a storage or resource URL under **Find your LWS storage**. The launcher
 follows the LWS storage Link relation, reads the storage description, and displays
 the StorageRoot endpoint. For a protected resource it follows the challenge's
 resource_metadata URL and displays the advertised authorization servers.
