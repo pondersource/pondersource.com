@@ -23,6 +23,8 @@ DETAILS = {
     "media-kraken": ("Track movies and what to watch next", "Keep a record of movies you have watched and a collection of films to watch later. Media Kraken saves your collection to your connected storage.", ["Track watched movies", "Keep a watch-later collection", "Save your collection to your chosen storage"]),
     "solid-memo": ("Spaced-repetition flashcards", "Study with flashcards and spaced repetition. You can try Solid Memo as a guest, or connect storage to keep your progress across devices.", ["Study with flashcards", "Review using spaced repetition", "Try guest mode or save progress across devices"]),
     "focus": ("Tasks, lists and workspaces", "Create tasks, set priorities and due dates, and organize your work into lists and workspaces. Try Focus as a guest or connect storage to keep your projects across devices.", ["Tasks with priorities and due dates", "Lists and workspaces for different projects", "Complete guest project export and import"]),
+    "poddit": ("A simple bookmark list", "Keep a list of links with your own notes. Poddit stores them in your Solid Pod, in another storage such as remoteStorage, or on your device without an account.", ["Save links with a title and notes", "Search your bookmarks", "Use a Solid Pod, remoteStorage or only this device"]),
+    "penny": ("Browse and edit a Solid Pod", "See what apps have saved in your Solid Pod. Penny is a tool for developers and curious users. It works with Solid Pods only.", ["Browse the folders of a Pod", "View and edit the data in it", "Works with Solid Pods"]),
 }
 
 
