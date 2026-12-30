@@ -13,9 +13,9 @@ test('all apps are discoverable and usable without JavaScript on mobile and desk
   await page.goto(base);
   await page.getByRole('link', { name: 'Explore all apps', exact: true }).click();
   const paths = await page.locator('.app-card h2 a').evaluateAll(links => links.map(a => a.getAttribute('href')));
-  assert.equal(paths.length, 14);
+  assert.equal(paths.length, 20);
   assert.ok(!paths.includes("/apps/todonna/"));
-  assert.equal(new Set(paths).size, 14);
+  assert.equal(new Set(paths).size, 20);
   const sitemapResponse = await context.request.get(base + '/sitemap.xml');
   assert.equal(sitemapResponse.status(), 200);
   const sitemap = await sitemapResponse.text();
