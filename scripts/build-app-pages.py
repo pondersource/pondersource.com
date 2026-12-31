@@ -102,6 +102,27 @@ def page(title, description, path, body):
 '''
 
 
+# Linked from "Need help?" in the LWS step of the storage widget.
+LWS_HELP = '''    <h1>Get an LWS storage</h1>
+    <p class="intro">Linked Web Storage (LWS) is a new web standard for keeping your data in a place you choose, separate from the apps that use it. The <a href="https://www.w3.org/groups/wg/lws/">W3C working group</a> is still writing it.</p>
+    <div class="details">
+      <h2>There is no sign-up service yet</h2>
+      <p>We do not know of a public service where you can register for an LWS storage. For now you need a server of your own. If you just want to start using the apps, choose another storage in the list, such as <a href="https://remotestorage.io/get/">remoteStorage</a> or <a href="https://solidproject.org/get_a_pod">Solid</a>, where you can sign up with a provider.</p>
+      <h2>Servers you can run yourself</h2>
+      <p>These are early versions, meant for developers:</p>
+      <ul>
+        <li><a href="https://github.com/ebremer/lws-server">lws-server</a>, written in Java</li>
+        <li><a href="https://github.com/jeswr/LinkedWebStorage">LWS for the Community Solid Server</a>, a plugin in TypeScript</li>
+        <li><a href="https://github.com/linkedwebstorage/lwsd">lwsd</a>, written in JavaScript</li>
+      </ul>
+      <p>You can find more on <a href="https://linkedwebstorage.com/">linkedwebstorage.com</a>.</p>
+      <h2>What to fill in</h2>
+      <p>The storage address is the web address of your storage on that server, for example <code>https://storage.example/alice/</code>. It has to start with <code>https://</code>, unless the server runs on your own computer.</p>
+      <h2>What works today</h2>
+      <p>LWS support in our apps is an experiment. The apps on pondersource.com cannot sign in to an LWS server yet, so a storage that asks you to sign in will show an error. We have tested the apps with LWS only on our own test servers.</p>
+    </div>'''
+
+
 def build():
     parser = CatalogParser()
     parser.feed((ROOT / "index.html").read_text())
@@ -155,7 +176,11 @@ def build():
         "Independent Open Source Apps | Ponder Source",
         "Browse open source apps for notes, bookmarks, tasks, recipes, movies and more. Find an app and open it directly from Ponder Source.",
         "/apps/", '    <h1>Independent apps for everyday life</h1>\n    <p class="intro">Find an open source app for writing, organising, reading or learning. Explore what each app does, then open it directly. Ponder Source maintains these community projects as hosted forks.</p>\n    <div class="app-grid">\n' + "\n".join(cards) + "\n    </div>")
-    paths = ["/", "/apps/"] + [f"/apps/{a['id']}/" for a in apps] + ["/2020-2025/index.html"]
+    outputs["lws/index.html"] = page(
+        "Get an LWS Storage | Ponder Source",
+        "What a Linked Web Storage (LWS) address is, which servers you can run yourself, and what works in the Ponder Source apps today.",
+        "/lws/", LWS_HELP)
+    paths = ["/", "/apps/", "/lws/"] + [f"/apps/{a['id']}/" for a in apps] + ["/2020-2025/index.html"]
     outputs["sitemap.xml"] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{ORIGIN}{path}</loc></url>\n" for path in paths) + "</urlset>\n"
     outputs["robots.txt"] = f"User-agent: *\nAllow: /\n\nSitemap: {ORIGIN}/sitemap.xml\n"
     return outputs

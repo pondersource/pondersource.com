@@ -56,3 +56,18 @@ test('the launcher links to the published apps privacy notice', async t => {
   assert.equal(response.status(), 200);
   assert.equal(await page.getByRole('heading', { level: 1 }).textContent(), 'PonderSource apps privacy notice');
 });
+
+test('the LWS help page is readable without JavaScript on mobile and desktop', async t => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  t.after(() => context.close());
+  const page = await context.newPage();
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    assert.equal((await page.goto(base + '/lws/')).status(), 200);
+    assert.equal(await page.getByRole('heading', { level: 1 }).textContent(), 'Get an LWS storage');
+    assert.ok(await page.getByRole('link', { name: 'linkedwebstorage.com' }).isVisible());
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'no horizontal overflow');
+  }
+  const sitemap = await (await context.request.get(base + '/sitemap.xml')).text();
+  assert.ok(sitemap.includes('<loc>https://pondersource.com/lws/</loc>'));
+});
