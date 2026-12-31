@@ -170,7 +170,11 @@ def build():
         <img class="app-icon" src="{app['icon']}" alt="" width="88" height="88" loading="lazy">
         <h2><a href="{path}">{name}</a></h2>
         <p>{description}</p>
-        <a href="{path}">Explore {name}</a>
+        <div class="app-links">
+          <a class="button" href="{path}">Explore {name}</a>
+          <a class="button button-secondary" href="{escape(app['sources'][0], quote=True)}" target="_blank" rel="noopener" aria-label="Our fork of {name}">Our fork</a>
+          <a class="button-tertiary" href="{escape(app['sources'][1], quote=True)}" target="_blank" rel="noopener" aria-label="Upstream source of {name}">Upstream source</a>
+        </div>
       </article>''')
     outputs["apps/index.html"] = page(
         "Independent Open Source Apps | Ponder Source",

@@ -16,6 +16,16 @@ test('all apps are discoverable and usable without JavaScript on mobile and desk
   assert.equal(paths.length, 20);
   assert.ok(!paths.includes("/apps/todonna/"));
   assert.equal(new Set(paths).size, 20);
+  // The cards link to the same sources as the app store in the launcher.
+  const sources = (links) => links.map(a => a.href);
+  const store = await context.newPage();
+  await store.goto(base);
+  assert.deepEqual(
+    await page.locator('.app-card .app-links a[target="_blank"]').evaluateAll(sources),
+    await store.locator('.app-card .app-links a[target="_blank"]').evaluateAll(sources));
+  assert.equal(await page.getByRole('link', { name: /^Our fork of / }).count(), paths.length);
+  assert.equal(await page.getByRole('link', { name: /^Upstream source of / }).count(), paths.length);
+  await store.close();
   const sitemapResponse = await context.request.get(base + '/sitemap.xml');
   assert.equal(sitemapResponse.status(), 200);
   const sitemap = await sitemapResponse.text();
