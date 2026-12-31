@@ -50,7 +50,7 @@ test('the app-owned guest archive transfers the local library and blocks connect
   await page.locator('.rs-nextgraph-connect').click();
   await page.waitForFunction(() => document.querySelector('.rs-nextgraph-error').textContent.includes('Export your app library'));
   assert.match(await page.locator('.rs-nextgraph-error').innerText(), /Export your app library/);
-  await page.locator('.rs-nextgraph-back').click();
+  await page.locator('.rs-widget-icon').click();
   assert.equal(new URL(page.url()).origin, new URL(base).origin);
   const downloading = page.waitForEvent('download');
   await page.locator('.rs-export-guest').click();
@@ -442,7 +442,7 @@ test('mobile wallet selection stays visible after the provider list collapses', 
   const input = page.locator('[name=rs-nextgraph-wallet]');
   assert.equal(await input.inputValue(), 'https://nextgraph.net');
   await input.fill('https://wallet.example.test');
-  await page.locator('.rs-nextgraph-back').click();
+  await page.locator('.rs-widget-icon').click();
   await page.locator('.rs-choose-nextgraph').click();
   await page.waitForFunction(() => document.querySelector('.rs-nextgraph-form').getBoundingClientRect().top >= 0);
   assert.equal(await input.inputValue(), 'https://wallet.example.test');

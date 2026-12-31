@@ -35,3 +35,5 @@ noscript p { text-align: center; }
 .rs-box-lws[aria-hidden="true"] #lws-discovery-tools {
   display: none;
 }
+
+#lws-discovery-tools { margin-top: 12px; }
