@@ -107,7 +107,7 @@ LWS_HELP = '''    <h1>Get an LWS storage</h1>
     <p class="intro">Linked Web Storage (LWS) is a new web standard for keeping your data in a place you choose, separate from the apps that use it. The <a href="https://www.w3.org/groups/wg/lws/">W3C working group</a> is still writing it.</p>
     <div class="details">
       <h2>There is no sign-up service yet</h2>
-      <p>We do not know of a public service where you can register for an LWS storage. For now you need a server of your own. If you just want to start using the apps, choose another storage in the list, such as <a href="https://remotestorage.io/get/">remoteStorage</a> or <a href="https://solidproject.org/get_a_pod">Solid</a>, where you can sign up with a provider.</p>
+      <p>We do not know of a public service where you can register for an LWS storage. Ponder Source runs a small server at <a href="https://lws.pondersource.com/.account/">lws.pondersource.com</a>, but it does not accept new accounts at the moment. So for now you need a server of your own. If you just want to start using the apps, choose another storage in the list, such as <a href="https://remotestorage.io/get/">remoteStorage</a> or <a href="https://solidproject.org/get_a_pod">Solid</a>, where you can sign up with a provider.</p>
       <h2>Servers you can run yourself</h2>
       <p>These are early versions, meant for developers:</p>
       <ul>
@@ -117,9 +117,9 @@ LWS_HELP = '''    <h1>Get an LWS storage</h1>
       </ul>
       <p>You can find more on <a href="https://linkedwebstorage.com/">linkedwebstorage.com</a>.</p>
       <h2>What to fill in</h2>
-      <p>The storage address is the web address of your storage on that server, for example <code>https://storage.example/alice/</code>. It has to start with <code>https://</code>, unless the server runs on your own computer.</p>
+      <p>The storage address is the web address of your storage on that server, for example <code>https://storage.example/alice/</code>. If you have an account on our server, it looks like <code>https://lws.pondersource.com/alice/</code>, with your own name at the end. It has to start with <code>https://</code>, unless the server runs on your own computer.</p>
       <h2>What works today</h2>
-      <p>LWS support in our apps is an experiment. The apps on pondersource.com cannot sign in to an LWS server yet, so a storage that asks you to sign in will show an error. We have tested the apps with LWS only on our own test servers.</p>
+      <p>LWS support in our apps is an experiment. Webmarks is the only app here that can sign in to an LWS server, and it signs in through ours. In the other apps, a storage that asks you to sign in will show an error.</p>
     </div>'''
 
 
