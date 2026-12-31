@@ -358,8 +358,12 @@
     <p class="section-intro">
       Independent, open source apps for your everyday life. Install your favorites to add them to your launcher.
     </p>
+    <div class="storage-filter" id="storage-filter" hidden>
+      <p id="storage-filter-text" role="status"></p>
+      <button type="button" class="btn btn-secondary" id="storage-filter-toggle"></button>
+    </div>
     <div class="app-grid">
-      <div class="app-card" data-app-id="litewrite">
+      <div class="app-card" data-app-id="litewrite" data-storages="remotestorage solid googledrive dropbox atomic nextgraph">
         <img class="app-icon" src="assets/apps/litewrite.png" alt="Litewrite icon">
         <h3><a href="/apps/litewrite/">Litewrite</a></h3>
         <p>Unobtrusive writing. A simple, distraction-free notepad that works offline and everywhere.</p>
@@ -369,7 +373,7 @@
           <a class="btn btn-tertiary" href="https://github.com/litewrite/litewrite" target="_blank" rel="noopener">Upstream source</a>
         </div>
       </div>
-      <div class="app-card" data-app-id="inbox-rs">
+      <div class="app-card" data-app-id="inbox-rs" data-storages="remotestorage solid googledrive dropbox atomic nextgraph">
         <img class="app-icon" src="assets/apps/inbox-rs.png" alt="Inbox RS icon">
         <h3><a href="/apps/inbox-rs/">Inbox RS</a></h3>
         <p>A universal inbox for saving URLs, notes, images, emails, and audio, backed by remoteStorage so your data stays yours.</p>
@@ -379,7 +383,7 @@
           <a class="btn btn-tertiary" href="https://github.com/silverbucket/inbox-rs" target="_blank" rel="noopener">Upstream source</a>
         </div>
       </div>
-      <div class="app-card" data-app-id="hyperdraft">
+      <div class="app-card" data-app-id="hyperdraft" data-storages="remotestorage solid googledrive dropbox atomic nextgraph">
         <img class="app-icon" src="assets/apps/hyperdraft.svg" alt="Hyperdraft icon">
         <h3><a href="/apps/hyperdraft/">Hyperdraft</a></h3>
         <p>Turn your text notes into a website. Organise your thinking and network your ideas with a simple double-bracket syntax.</p>
@@ -389,7 +393,7 @@
           <a class="btn btn-tertiary" href="https://github.com/rosano/hyperdraft" target="_blank" rel="noopener">Upstream source</a>
         </div>
       </div>
-      <div class="app-card" data-app-id="sharesome">
+      <div class="app-card" data-app-id="sharesome" data-storages="remotestorage solid googledrive dropbox">
         <img class="app-icon" src="assets/apps/sharesome.svg" alt="Sharesome icon">
         <h3><a href="/apps/sharesome/">Sharesome</a></h3>
         <p>Share files quickly from your own remoteStorage account.</p>
@@ -399,7 +403,7 @@
           <a class="btn btn-tertiary" href="https://github.com/raucao/sharesome" target="_blank" rel="noopener">Upstream source</a>
         </div>
       </div>
-      <div class="app-card" data-app-id="webmarks">
+      <div class="app-card" data-app-id="webmarks" data-storages="remotestorage solid googledrive dropbox atomic nextgraph lws">
         <img class="app-icon" src="assets/apps/webmarks.svg" alt="Webmarks icon">
         <h3><a href="/apps/webmarks/">Webmarks</a></h3>
         <p>Save and organise bookmarks in your own remoteStorage account.</p>
@@ -409,7 +413,7 @@
           <a class="btn btn-tertiary" href="https://github.com/raucao/webmarks" target="_blank" rel="noopener">Upstream source</a>
         </div>
       </div>
-      <div class="app-card" data-app-id="inspektor">
+      <div class="app-card" data-app-id="inspektor" data-storages="remotestorage solid googledrive dropbox atomic nextgraph">
         <img class="app-icon" src="assets/apps/inspektor.svg" alt="RS Inspektor icon">
         <h3><a href="/apps/inspektor/">RS Inspektor</a></h3>
         <p>Browse your remoteStorage folders, preview files, and inspect or edit JSON.</p>
@@ -419,7 +423,7 @@
           <a class="btn btn-tertiary" href="https://gitea.kosmos.org/raucao/inspektor" target="_blank" rel="noopener">Upstream source</a>
         </div>
       </div>
-      <div class="app-card" data-app-id="savr">
+      <div class="app-card" data-app-id="savr" data-storages="remotestorage solid googledrive dropbox atomic nextgraph">
         <img class="app-icon" src="assets/apps/savr.png" alt="Savr icon">
         <h3><a href="/apps/savr/">Savr</a></h3>
         <p>Save articles to read offline. Keep them on your device or sync them with remoteStorage.</p>
@@ -429,7 +433,7 @@
           <a class="btn btn-tertiary" href="https://github.com/jonocodes/savr" target="_blank" rel="noopener">Upstream source</a>
         </div>
       </div>
-      <div class="app-card" data-app-id="marco">
+      <div class="app-card" data-app-id="marco" data-storages="remotestorage solid googledrive dropbox atomic nextgraph">
         <img class="app-icon" src="assets/apps/marco.svg" alt="Marco icon">
         <h3><a href="/apps/marco/">Marco</a></h3>
         <p>Explore maps, save places to lists, and sync your bookmarks with remoteStorage.</p>
@@ -439,7 +443,7 @@
           <a class="btn btn-tertiary" href="https://gitea.kosmos.org/raucao/marco" target="_blank" rel="noopener">Upstream source</a>
         </div>
       </div>
-      <div class="app-card" data-app-id="umai">
+      <div class="app-card" data-app-id="umai" data-storages="remotestorage solid atomic nextgraph">
         <img class="app-icon" src="assets/apps/umai.png" alt="Umai icon">
         <h3><a href="/apps/umai/">Umai</a></h3>
         <p>Collect recipes, plan your cooking, and save your cookbook to your Solid Pod.</p>
@@ -449,7 +453,7 @@
           <a class="btn btn-tertiary" href="https://github.com/NoelDeMartin/umai" target="_blank" rel="noopener">Upstream source</a>
         </div>
       </div>
-      <div class="app-card" data-app-id="media-kraken">
+      <div class="app-card" data-app-id="media-kraken" data-storages="remotestorage solid atomic nextgraph">
         <img class="app-icon" src="assets/apps/media-kraken.png" alt="Media Kraken icon">
         <h3><a href="/apps/media-kraken/">Media Kraken</a></h3>
         <p>Track watched movies and your watch-later collection on your Solid Pod.</p>
@@ -459,7 +463,7 @@
           <a class="btn btn-tertiary" href="https://github.com/NoelDeMartin/media-kraken" target="_blank" rel="noopener">Upstream source</a>
         </div>
       </div>
-      <div class="app-card" data-app-id="solid-memo">
+      <div class="app-card" data-app-id="solid-memo" data-storages="remotestorage solid atomic nextgraph">
         <img class="app-icon" src="assets/apps/solid-memo.svg" alt="Solid Memo icon">
         <h3><a href="/apps/solid-memo/">Solid Memo</a></h3>
         <p>Study flashcards with spaced repetition. Try it as a guest or sign in to save progress to your Solid Pod.</p>
@@ -469,7 +473,7 @@
           <a class="btn btn-tertiary" href="https://github.com/solid-memo/website" target="_blank" rel="noopener">Upstream source</a>
         </div>
       </div>
-      <div class="app-card" data-app-id="focus">
+      <div class="app-card" data-app-id="focus" data-storages="remotestorage solid atomic nextgraph">
         <img class="app-icon" src="assets/apps/focus.svg" alt="Focus icon">
         <h3><a href="/apps/focus/">Focus</a></h3>
         <p>Organize tasks into lists and workspaces. Work as a guest or connect your own storage.</p>
@@ -479,7 +483,7 @@
           <a class="btn btn-tertiary" href="https://github.com/noeldemartin/solid-focus" target="_blank" rel="noopener">Upstream source</a>
         </div>
       </div>
-      <div class="app-card" data-app-id="poddit">
+      <div class="app-card" data-app-id="poddit" data-storages="remotestorage solid atomic nextgraph">
         <img class="app-icon" src="assets/apps/poddit.svg" alt="Poddit icon">
         <h3><a href="/apps/poddit/">Poddit</a></h3>
         <p>Save bookmarks and find them back by searching. Keep them in a Solid Pod, another storage, or on your device.</p>
@@ -489,7 +493,7 @@
           <a class="btn btn-tertiary" href="https://gitlab.com/vincenttunru/poddit" target="_blank" rel="noopener">Upstream source</a>
         </div>
       </div>
-      <div class="app-card" data-app-id="penny">
+      <div class="app-card" data-app-id="penny" data-storages="solid">
         <img class="app-icon" src="assets/apps/penny.svg" alt="Penny icon">
         <h3><a href="/apps/penny/">Penny</a></h3>
         <p>Look inside a Solid Pod: browse its folders, and view and edit the data in it.</p>
@@ -499,7 +503,7 @@
           <a class="btn btn-tertiary" href="https://gitlab.com/vincenttunru/penny" target="_blank" rel="noopener">Upstream source</a>
         </div>
       </div>
-      <div class="app-card" data-app-id="contacts">
+      <div class="app-card" data-app-id="contacts" data-storages="remotestorage solid atomic nextgraph">
         <img class="app-icon" src="assets/apps/contacts.svg" alt="Contacts icon">
         <h3><a href="/apps/contacts/">Contacts</a></h3>
         <p>A small address book. Import your contacts from a file or your phone, and keep them in your own storage.</p>
@@ -509,7 +513,7 @@
           <a class="btn btn-tertiary" href="https://github.com/solid-apps/contacts" target="_blank" rel="noopener">Upstream source</a>
         </div>
       </div>
-      <div class="app-card" data-app-id="calendar">
+      <div class="app-card" data-app-id="calendar" data-storages="remotestorage solid atomic nextgraph">
         <img class="app-icon" src="assets/apps/calendar.svg" alt="Calendar icon">
         <h3><a href="/apps/calendar/">Calendar</a></h3>
         <p>A month calendar with your events in your own storage.</p>
@@ -519,7 +523,7 @@
           <a class="btn btn-tertiary" href="https://github.com/solid-apps/calendar" target="_blank" rel="noopener">Upstream source</a>
         </div>
       </div>
-      <div class="app-card" data-app-id="chess">
+      <div class="app-card" data-app-id="chess" data-storages="remotestorage solid atomic nextgraph">
         <img class="app-icon" src="assets/apps/chess.svg" alt="Chess icon">
         <h3><a href="/apps/chess/">Chess</a></h3>
         <p>Play chess against someone else without a chess site account. Send each other your moves as links.</p>
@@ -529,7 +533,7 @@
           <a class="btn btn-tertiary" href="https://github.com/solid-apps/chess" target="_blank" rel="noopener">Upstream source</a>
         </div>
       </div>
-      <div class="app-card" data-app-id="solid-chess">
+      <div class="app-card" data-app-id="solid-chess" data-storages="remotestorage solid atomic nextgraph">
         <img class="app-icon" src="assets/apps/solid-chess.jpg" alt="Solid Chess icon">
         <h3><a href="/apps/solid-chess/">Solid Chess</a></h3>
         <p>Another chess board for games by link, with your games in your own storage.</p>
@@ -539,7 +543,7 @@
           <a class="btn btn-tertiary" href="https://github.com/pheyvaer/solid-chess" target="_blank" rel="noopener">Upstream source</a>
         </div>
       </div>
-      <div class="app-card" data-app-id="pack-me-up">
+      <div class="app-card" data-app-id="pack-me-up" data-storages="remotestorage solid atomic nextgraph">
         <img class="app-icon" src="assets/apps/pack-me-up.svg" alt="Pack Me Up icon">
         <h3><a href="/apps/pack-me-up/">Pack Me Up</a></h3>
         <p>Make packing lists that fit your trip, from questions you set up once.</p>
@@ -549,7 +553,7 @@
           <a class="btn btn-tertiary" href="https://github.com/timgent/pack-me-up" target="_blank" rel="noopener">Upstream source</a>
         </div>
       </div>
-      <div class="app-card" data-app-id="calories-tracker">
+      <div class="app-card" data-app-id="calories-tracker" data-storages="remotestorage solid atomic nextgraph">
         <img class="app-icon" src="assets/apps/calories-tracker.png" alt="Calories Tracker icon">
         <h3><a href="/apps/calories-tracker/">Calories Tracker</a></h3>
         <p>Log your meals and ingredients and see how many calories you ate.</p>

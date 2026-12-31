@@ -407,6 +407,43 @@ test('LWS discovery reports CORS failures and can retry', async t => {
   assert.equal(await page.locator('#lws-discovery-result a').count(), 0);
 });
 
+test('the store shows the apps that work with the connected storage, and can still show all', async t => {
+  const { context, page } = await open(t, { viewport: { width: 390, height: 844 } });
+  await remoteFixture(context, { version: 1, apps: [{ id: 'penny', installed: true, updatedAt: 100, lastOpened: 0 }] });
+  const cards = page.locator('#store-panel .app-card');
+  const penny = page.locator('#store-panel .app-card[data-app-id="penny"]');
+  const filter = page.locator('#storage-filter');
+  await page.goto(base);
+  await localReady(page);
+  await page.getByRole('tab', { name: 'App store' }).click();
+  const total = await cards.count();
+  assert.equal(await cards.filter({ visible: true }).count(), total, 'signed out, every app is listed');
+  assert.equal(await filter.isVisible(), false);
+
+  await connect(page);
+  // An installed app stays in the library, with the reason its data is missing.
+  assert.equal(await page.getByRole('link', { name: 'Launch Penny' }).count(), 1);
+  assert.equal(await page.locator('#installed-apps .storage-note').textContent(), 'Does not work with remoteStorage.');
+  await page.getByRole('tab', { name: 'App store' }).click();
+  await filter.waitFor();
+  assert.equal(await penny.isVisible(), false);
+  assert.equal(await cards.filter({ visible: true }).count(), total - 1);
+  assert.match(await page.locator('#storage-filter-text').textContent(), new RegExp((total - 1) + ' of ' + total + ' apps that work with remoteStorage'));
+
+  await page.getByRole('button', { name: 'Show all apps', exact: true }).click();
+  assert.equal(await cards.filter({ visible: true }).count(), total);
+  assert.equal(await penny.locator('.storage-note').textContent(), 'Does not work with remoteStorage.');
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'no horizontal overflow');
+  await page.getByRole('button', { name: 'Show only apps for remoteStorage', exact: true }).click();
+  assert.equal(await penny.isVisible(), false);
+
+  await page.getByRole('button', { name: 'Disconnect', exact: true }).click();
+  await localReady(page);
+  await page.getByRole('tab', { name: 'App store' }).click();
+  await filter.waitFor({ state: 'hidden' });
+  assert.equal(await cards.filter({ visible: true }).count(), total);
+});
+
 test('Google Drive: empty account, install, upload, reload and restore after sign-out', { timeout: 90000 }, async t => {
   const { context, page } = await open(t);
   page.setDefaultTimeout(15000);
@@ -416,6 +453,10 @@ test('Google Drive: empty account, install, upload, reload and restore after sig
   await localReady(page);
   await page.getByRole('button', { name: 'Google Drive', exact: true }).click();
   await page.waitForFunction(() => document.querySelector('#storage-status').textContent.includes('connected to Google Drive'));
+  await page.getByRole('tab', { name: 'App store' }).click();
+  assert.deepEqual(
+    await page.locator('#store-panel .app-card').filter({ visible: true }).evaluateAll(cards => cards.map(card => card.dataset.appId)),
+    await page.locator('#store-panel .app-card[data-storages~="googledrive"]').evaluateAll(cards => cards.map(card => card.dataset.appId)));
   await install(page, 'webmarks');
   await waitFor(() => [...fixture.files.values()].some(f => f.body?.includes('webmarks')));
   await page.reload();

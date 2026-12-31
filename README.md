@@ -38,6 +38,13 @@ python3 scripts/build-app-pages.py
 python3 scripts/build-app-pages.py --check
 ```
 
+`data-storages` on a catalog card lists the storages the app works with. The app
+page shows them, and the App store hides apps that do not work with the storage
+the launcher is connected to, with a button to show all apps. List a storage only
+when signing in to it works on the live app. Google Drive, Dropbox and OneDrive
+refuse an app whose address is not registered with them, even though the widget
+shows their buttons. LWS needs a sign-in configuration (`lwsOpenID`) in the app.
+
 CI checks for stale output before deployment. `robots.txt` advertises
 `https://pondersource.com/sitemap.xml`; submit that URL in Search Console too.
 The homepage canonical points to `/`, including when served at `/index.html`.

@@ -13,7 +13,8 @@ document.querySelectorAll('#store-panel .app-card').forEach(card => {
     description: card.querySelector('p').textContent,
     url: button.dataset.baseHref,
     allowsRemoteStorageHandoff: button.dataset.storageHandoff !== 'none',
-    icon: card.querySelector('.app-icon').getAttribute('src'), button
+    icon: card.querySelector('.app-icon').getAttribute('src'), button, card,
+    storages: (card.dataset.storages || '').split(' ').filter(Boolean)
   });
   button.addEventListener('click', () => changeApp(id, 'install'));
 });
@@ -39,6 +40,8 @@ let epoch = 0;
 let mode = 'local';
 let queue = Promise.resolve();
 let guestExport;
+let showAllApps = false;
+let filteredStorage = '';
 const localReady = openLocalStore().then(store => {
   localStore = store;
 });
@@ -117,7 +120,48 @@ function appHref(app) {
 
 function providerName() {
   if (mode === 'atomic') return 'Atomic';
-  return { googledrive: 'Google Drive', dropbox: 'Dropbox', solid: 'Solid', remotestorage: 'remoteStorage' }[rs?.backend] || 'remoteStorage';
+  return { googledrive: 'Google Drive', dropbox: 'Dropbox', onedrive: 'OneDrive', solid: 'Solid', lws: 'LWS', atomic: 'Atomic', nextgraph: 'NextGraph', remotestorage: 'remoteStorage' }[rs?.backend] || 'remoteStorage';
+}
+
+function connectedStorage() {
+  if (mode === 'atomic') return 'atomic';
+  return mode === 'remote' && rs?.connected ? rs.backend : '';
+}
+
+// The store shows the apps that work with the connected storage. Without a
+// connection, or with a storage that no app lists, it shows all of them.
+function filterStore() {
+  const storage = connectedStorage();
+  if (storage !== filteredStorage) {
+    filteredStorage = storage;
+    showAllApps = false;
+  }
+  const apps = [...catalog.values()];
+  const matching = apps.filter(app => app.storages.includes(storage));
+  const active = matching.length > 0 && matching.length < apps.length;
+  for (const app of apps) {
+    const mismatch = active && !app.storages.includes(storage);
+    app.card.hidden = mismatch && !showAllApps;
+    let note = app.card.querySelector('.storage-note');
+    if (mismatch && !note) {
+      note = storageNote();
+      app.card.querySelector('.app-links').before(note);
+    } else if (!mismatch) note?.remove();
+  }
+  $('storage-filter').hidden = !active;
+  if (!active) return;
+  const name = providerName();
+  const text = showAllApps ? 'Showing all ' + apps.length + ' apps. ' + matching.length + ' of them work with ' + name + '.' :
+    'Showing the ' + matching.length + ' of ' + apps.length + ' apps that work with ' + name + ', your connected storage.';
+  if ($('storage-filter-text').textContent !== text) $('storage-filter-text').textContent = text;
+  $('storage-filter-toggle').textContent = showAllApps ? 'Show only apps for ' + name : 'Show all apps';
+}
+
+function storageNote() {
+  const note = document.createElement('p');
+  note.className = 'storage-note';
+  note.textContent = 'Does not work with ' + providerName() + '.';
+  return note;
 }
 
 function render() {
@@ -131,6 +175,7 @@ function render() {
     app.button.textContent = isInstalled ? 'Installed' : 'Install app';
     app.button.disabled = !ready || busy || isInstalled;
   }
+  filterStore();
   for (const entry of installed) {
     const app = catalog.get(entry.id);
     const card = document.createElement('article');
@@ -156,7 +201,10 @@ function render() {
     remove.disabled = !ready || busy;
     remove.addEventListener('click', () => changeApp(app.id, 'remove'));
     actions.append(launch, remove);
-    card.append(image, title, description, actions);
+    card.append(image, title, description);
+    // Keep an installed app visible, and say why its data will not be there.
+    if (!$('storage-filter').hidden && !app.storages.includes(connectedStorage())) card.append(storageNote());
+    card.append(actions);
     $('installed-apps').append(card);
   }
   const recent = installed.filter(entry => entry.lastOpened > 0)
@@ -292,6 +340,10 @@ document.querySelector('.launcher-tabs').addEventListener('keydown', event => {
   if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
   event.preventDefault();
   selectTab(event.key === 'Home' ? false : event.key === 'End' ? true : $('library-tab').getAttribute('aria-selected') === 'true', true);
+});
+$('storage-filter-toggle').addEventListener('click', () => {
+  showAllApps = !showAllApps;
+  render();
 });
 $('retry-library').addEventListener('click', () => switchLibrary(mode !== 'local'));
 window.addEventListener('focus', () => {
