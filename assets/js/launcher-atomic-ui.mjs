@@ -26,7 +26,11 @@ export function setupAtomicLauncher({ widget, connect, disconnect, mayConnect, o
     storageWidget.hidden = connected;
     signOut.hidden = !connected;
   }
-  widget.rsChooseAtomicButton.hidden = false;
+  // The widget hides the button when remoteStorage.js, once loaded, has no
+  // Atomic support of its own. The launcher connects by itself, so show it again.
+  const showButton = () => { widget.rsChooseAtomicButton.hidden = false; };
+  showButton();
+  widget.rs.on('features-loaded', showButton);
   widget.rsChooseAtomicButton.querySelector('div').textContent = 'Atomic';
   // The pinned widget also serves apps using its older provider. Replace
   // the action only in this launcher while keeping its chooser and icon.

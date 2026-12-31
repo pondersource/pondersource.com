@@ -28,7 +28,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: pondersource/remotestorage-widget
-          ref: bce15da652105ddfcface5463b31468559b7c356
+          ref: ad040f3f52828a1a21b15dbb13e5926d21481f6a
           path: rs-widget-source
       - run: npm ci && npm run build
         working-directory: rs-widget-source
