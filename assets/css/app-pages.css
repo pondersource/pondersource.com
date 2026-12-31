@@ -15,9 +15,15 @@ h2 { line-height: 1.3; margin-top: 32px; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin: 28px 0; }
 .button { background: var(--accent); color: white; border-radius: 10px; padding: 12px 20px; text-decoration: none; font-weight: bold; }
 .app-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 24px; margin-top: 36px; }
-.app-card { background: white; padding: 24px; border: 1px solid #d7dee1; border-radius: 18px; }
+.app-card { display: flex; flex-direction: column; background: white; padding: 24px; border: 1px solid #d7dee1; border-radius: 18px; }
 .app-card h2 { margin: 16px 0 12px; font-size: 1.3rem; }
 .app-card p { color: var(--muted); }
+.app-links { display: flex; flex-direction: column; gap: 10px; margin-top: auto; text-align: center; }
+.app-links .button { padding: 10px 16px; }
+.app-links .button-secondary { background: transparent; color: var(--muted); border: 1px solid #d7dee1; font-weight: normal; }
+.app-links .button-secondary:hover { border-color: var(--muted); color: var(--ink); }
+.button-tertiary { color: var(--muted); font-size: .85rem; padding: 4px 16px 0; text-decoration: none; }
+.button-tertiary:hover { color: var(--ink); text-decoration: underline; }
 .details { max-width: 700px; }
 footer { color: var(--muted); border-top: 1px solid #d7dee1; font-size: .9rem; }
 @media (max-width: 480px) { main { padding-top: 28px; } }
