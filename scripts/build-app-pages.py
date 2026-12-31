@@ -171,7 +171,7 @@ def build():
         <h2><a href="{path}">{name}</a></h2>
         <p>{description}</p>
         <div class="app-links">
-          <a class="button" href="{path}">Explore {name}</a>
+          <a class="button" href="{path}" aria-label="Details of {name}">Details</a>
           <a class="button button-secondary" href="{escape(app['sources'][0], quote=True)}" target="_blank" rel="noopener" aria-label="Our fork of {name}">Our fork</a>
           <a class="button-tertiary" href="{escape(app['sources'][1], quote=True)}" target="_blank" rel="noopener" aria-label="Upstream source of {name}">Upstream source</a>
         </div>
