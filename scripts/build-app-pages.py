@@ -33,6 +33,19 @@ DETAILS = {
     "calories-tracker": ("Keep track of what you eat", "Log meals and ingredients, and compare them with your goals. You can start without an account.", ["Log meals and ingredients", "Set your own goals", "Sync meals with your own storage"]),
 }
 
+# The storages in data-storages of the catalog cards. List one only when signing
+# in to it works on the live app: a button in the storage widget is not enough,
+# because Google, Dropbox and Microsoft refuse addresses they do not know.
+STORAGES = {
+    "remotestorage": "remoteStorage, including Nextcloud",
+    "solid": "Solid Pod",
+    "googledrive": "Google Drive",
+    "dropbox": "Dropbox",
+    "atomic": "Atomic",
+    "nextgraph": "NextGraph",
+    "lws": "Linked Web Storage (LWS), experimental",
+}
+
 
 class CatalogParser(HTMLParser):
     def __init__(self):
@@ -46,7 +59,7 @@ class CatalogParser(HTMLParser):
         attrs = dict(attrs)
         if tag == "div":
             if "data-app-id" in attrs:
-                self.app = {"id": attrs["data-app-id"], "sources": []}
+                self.app = {"id": attrs["data-app-id"], "sources": [], "storages": attrs.get("data-storages", "").split()}
                 self.depth = 0
             if self.app is not None:
                 self.depth += 1
@@ -145,6 +158,8 @@ def build():
             f"Expected a Ponder Source app origin for {app_id}"
         )
         assert (ROOT / app["icon"].lstrip("/")).is_file(), f"Missing icon: {app_id}"
+        assert app["storages"] and set(app["storages"]) <= set(STORAGES), f"Unknown or missing storages: {app_id}"
+        storage_list = "\n".join(f"        <li>{escape(label)}</li>" for key, label in STORAGES.items() if key in app["storages"])
         license_link = ('\n      <p><a href="/assets/apps/focus.LICENSE.txt">Focus logo GPL license and upstream source</a></p>' if app_id == "focus" else "")
         feature_list = "\n".join(f"        <li>{escape(item)}</li>" for item in features)
         outputs[f"apps/{app_id}/index.html"] = page(
@@ -158,6 +173,11 @@ def build():
       <p>{escape(intro)}</p>
       <ul>
 {feature_list}
+      </ul>
+      <h2>Supported storage</h2>
+      <p>You can connect {name} to:</p>
+      <ul class="storages">
+{storage_list}
       </ul>
       <h2>Get started</h2>
       <p>Open {name} to use the app on its own website. To keep a shortcut, visit the Ponder Source launcher, choose App store, and install {name}.</p>

@@ -37,3 +37,8 @@ noscript p { text-align: center; }
 }
 
 #lws-discovery-tools { margin-top: 12px; }
+
+.storage-filter { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 16px; margin: 0 0 28px; }
+.storage-filter p { margin: 0; color: var(--muted); line-height: 1.5; text-align: center; }
+.storage-filter .btn { flex-shrink: 0; }
+.app-card .storage-note { min-height: 0; margin-top: -6px; color: #8a4b08; font-size: 13px; }

@@ -25,6 +25,9 @@ test('all apps are discoverable and usable without JavaScript on mobile and desk
     await store.locator('.app-card .app-links a[target="_blank"]').evaluateAll(sources));
   assert.equal(await page.getByRole('link', { name: /^Our fork of / }).count(), paths.length);
   assert.equal(await page.getByRole('link', { name: /^Upstream source of / }).count(), paths.length);
+  // Each app page lists as many storages as its card in the launcher.
+  const storages = await store.locator('#store-panel .app-card').evaluateAll(cards =>
+    Object.fromEntries(cards.map(card => [card.dataset.appId, card.dataset.storages.split(' ').length])));
   await store.close();
   const sitemapResponse = await context.request.get(base + '/sitemap.xml');
   assert.equal(sitemapResponse.status(), 200);
@@ -45,6 +48,7 @@ test('all apps are discoverable and usable without JavaScript on mobile and desk
       if (path !== '/apps/') {
         const id = path.split('/')[2];
         assert.equal(await page.getByRole('link', { name: /^Open / }).getAttribute('href'), 'https://' + id + '.pondersource.com/');
+        assert.equal(await page.locator('ul.storages li').count(), storages[id]);
       }
     }
   }
